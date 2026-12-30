@@ -1,0 +1,167 @@
+# DineFlow Project Status
+
+**Last updated:** 2026-12-30. Read before any task. Phases are defined in [PROJECT_MASTER_PLAN.md](PROJECT_MASTER_PLAN.md).
+
+Compiled from implementation reports, commit history and project discussions. No tests or audit were run to write it.
+
+| Label | Meaning |
+|---|---|
+| COMPLETE | Built and verified when delivered. Do not reverify without a related change or bug |
+| IMPLEMENTED | Built; verification or a real-world dependency is incomplete |
+| PARTIALLY COMPLETE | Part of the approved scope is missing |
+| PENDING | Approved or required, not done |
+| BLOCKED | Waiting on something outside the code |
+| PROPOSED | An idea, not approved |
+| NOT PLANNED | Deliberately excluded or not approved |
+| UNCONFIRMED | Evidence is insufficient |
+
+## Summary
+
+| Phase | Status |
+|---|---|
+| 0 to 6. Setup, web app, backend, integration | COMPLETE |
+| 7. Public site and activation | PARTIALLY COMPLETE (email delivery and final legal text missing) |
+| 8. Operations expansion | COMPLETE |
+| 9. Inventory, expenses, loyalty, entitlements | COMPLETE |
+| 10. Tax and fiscal foundation | IMPLEMENTED (nothing is submitted to PRA) |
+| 11. Premium modules and pricing | PARTIALLY COMPLETE (waiter Dashboard widget items; production price list) |
+| 12. Production readiness and rollout | PENDING |
+| 13. Live PRA integration | BLOCKED |
+| 14. Dashboard data gaps | PENDING |
+| 15. Hardening ideas | PROPOSED |
+
+## Git, database and production (applies to all phases)
+
+| Repository | Latest commit on `main` | Note |
+|---|---|---|
+| `dineflow-backend` | `daed652` | Uncommitted: requested Starter package (code, migration, test) and documentation edits |
+| `dineflow-frontend` | `536d9c9` | Uncommitted: requested Starter package, admin review label, documentation edit and the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) |
+| `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions |
+
+- **Local database:** all 24 migrations applied, the latest being `20261230180000_requested_starter` (not committed, not on Neon).
+- **Neon:** not inspected. Migrations from `20261224090000_employee_roles` onward are presumably not applied. It holds test data only, per the owner (2026-12-28).
+- **Production:** not rolled out. A temporary Vercel test deployment exists; on 2026-12-29 its backend still ran code from before 2026-12-25. Ignored Build Step is set on both projects, so pushes are not expected to deploy. State after the latest pushes is **UNCONFIRMED**.
+
+Code references: `BE` is `dineflow-backend/src/`, `FE` is `dineflow-frontend/src/features/`.
+
+## Phases 0 to 2: setup and frontend (COMPLETE)
+
+| Feature | Code | Recorded evidence |
+|---|---|---|
+| Stack decision | [0001](decisions/0001-frontend-stack.md) | Documentation commit `cf63717` |
+| Shell, design system | FE `design-system` | Production build passed |
+| Dashboard | FE `dashboard` | Browser checks 34/34 |
+| Tables and QR | FE `tables` | 67/67 |
+| Menu | FE `menu` | 88/88 |
+| Guest QR menu | FE `customer` | 121/121 |
+| Orders, kitchen, staff, settings, reports, feedback, Super Admin UI | FE `orders`, `kitchen`, `staff`, `settings`, `reports`, `feedback`, `admin` | Delivered and later verified through integration (phase 6); separate figures not recorded here |
+
+Commits: `a1c9d50` to `1d8e72c`. The original mock-data versions were replaced by real API calls in phase 6.
+
+## Phases 3 to 6: backend and integration (COMPLETE)
+
+Backend suite totals grew with each phase; each figure is the whole suite at that time.
+
+| Feature | Code | Recorded evidence | Commit |
+|---|---|---|---|
+| Foundation, database | BE `config`, `prisma`, `health` | Health check | `9299e80`, `af372d5` |
+| Authentication, tenancy | BE `auth`, `tenancy` | 21/21 | `daf30c0`, `d2e4060` |
+| Restaurant and branch | BE `restaurants`, `branches` | 36/36 | `5049dc2` |
+| Menu | BE `menu` | 57/57 | `5824b7a` |
+| Tables and QR | BE `tables` | 76/76 | `9706c98` |
+| Ordering | BE `ordering` | 107/107 | `f846acb` |
+| Kitchen, live updates | BE `kitchen`, `live` | 134/134 | `920bfbe` |
+| Staff, activity | BE `staff`, `activity`, `shifts` | 170/170 | `73fc158` |
+| Settings, reports, feedback | BE `settings`, `reports`, `feedback` | 214/214 | `8d6b29b`, `4569a81` |
+| Super Admin, subscriptions | BE `admin`, `subscriptions`, `applications` | 254/254 | `3145ef7` |
+| Frontend integration | FE all; `c48577a`, `1b1b396` | 91/91 | |
+
+Migrations: `20261222070546_init` to `20261223100000_super_admin_subscriptions`.
+
+Limitations: activity-log and order search cover the latest 100 entries (recorded at integration, not rechecked); cancellations report capped at 1,000.
+
+## Phase 7: public site and activation (PARTIALLY COMPLETE)
+
+| Feature | Status | Notes |
+|---|---|---|
+| Landing page, signup, sign-in, legal acceptance | COMPLETE | FE `landing`, `register`, `auth` |
+| Activation links | COMPLETE | Link is shown to the admin |
+| Password reset | IMPLEMENTED | Reports "not available" without email |
+| Email delivery | PENDING | No provider or transport (BE `mail`) |
+| Final Terms and Privacy text | PENDING | Placeholder, version `draft-1` |
+
+Commits: `bc13c04`, `e6ba5bf`, `888714f`, `ab4e1d1`, `8c1e504`. Migration: `20261223140000_password_reset_terms`. Evidence: backend 289/289 and browser 15/15 (2026-12-23).
+
+## Phase 8: operations expansion (COMPLETE)
+
+| Feature | Code |
+|---|---|
+| Super Admin dashboard redesign | BE `admin`; FE `platform`, `admin` |
+| Employee roles, cash register, waiter ordering, shifts | BE `staff`, `cash`, `shifts`; FE `staff`, `register`, `service`, `shifts` |
+| QR item options, full refunds, payment idempotency | BE `ordering`, `cash` |
+
+Commits: backend `c8d5c6b`, `83f3b1a`; frontend `f20a641`, `38c4b25`, `1613921`. Migrations: `20261224090000` to `20261226090000_qr_options_refunds`. Evidence: backend 339/339 and browser end-to-end 65/65 (2026-12-25).
+
+## Phase 9: inventory, expenses, loyalty, entitlements (COMPLETE)
+
+| Feature | Code | Migration | Commits (BE; FE) | Evidence |
+|---|---|---|---|---|
+| Inventory, recipes, suppliers, purchases | `inventory` | `20261228090000_inventory_purchasing` | `9b180cf`; `e384c72` | 359/359 |
+| Expenses | `expenses` | `20261228150000_expense_management` | `d11921b`; `fff4730` | 366/366, frontend 9/9, browser 15/15 |
+| Loyalty and entitlements | `loyalty` | `20261229090000_customer_loyalty` | `736f167`; `71b90e4` | 388/388, loyalty 12/12 |
+
+## Phase 10: tax and fiscal foundation (IMPLEMENTED)
+
+| Feature | Status | Notes |
+|---|---|---|
+| Tax settings, treatment, report, exports | COMPLETE | BE `reports`, `settings`, `common`; FE `tax` |
+| Disclaimer | IMPLEMENTED | Wording is draft |
+| Fiscal records, screens, worker | IMPLEMENTED | BE `fiscal`; FE `fiscal`. Records queue only; no PRA gateway |
+
+Commits: backend `c21f8d4`; frontend `685bb17`. Migrations: `20261229150000_fiscal_invoicing`, `20261229180000_tax_treatment`. Evidence: fiscal 9/9, frontend browser 42/42, manual browser verification passed (2026-12-30). Fiscal records stay readable without the fiscal module.
+
+## Phase 11: Premium modules and pricing
+
+| Feature | Status | Notes |
+|---|---|---|
+| Complete/Custom assignment and enforcement | COMPLETE | BE `subscriptions`, `tenancy`; FE `admin` |
+| Pricing, price lists, payment validation, builder | COMPLETE | List published locally only |
+| Requested package mode, empty Custom | COMPLETE | BE `applications`; FE `register`, `admin` |
+| Explicit Starter selection ([0012](decisions/0012-requested-package-at-signup.md)) | COMPLETE | FE `landing`, `auth`, `admin`; BE `applications`. Local only, uncommitted |
+| Independent Dashboard | COMPLETE | |
+| Module-aware Dashboard widgets | PARTIALLY COMPLETE | Delivered widgets checked with stubbed data on screen and real backend access rules. Waiter assigned tables and activity missing (phase 14) |
+| Production price list | PENDING | Before trials end |
+
+Commits: backend `f975b02`, `12b849a`, `daed652`; frontend `c0254b2`, `46a5078`, `536d9c9`. Migrations: `20261230100000_module_assignments`, `20261230120000_pricing`, `20261230140000_requested_modules`, `20261230160000_requested_mode`.
+
+Evidence: full backend 427/427 after module assignment (before pricing). Latest focused: `modules` 20/20, `pricing` 26/26, `trial-pricing` 6/6, `packages` 10/10, `saas` 24/24; frontend unit 24/24 (Phase 6) and `modules.test.ts` 11/11; typecheck and build pass; `requested_mode` compatibility, admin review/approval in a real browser and branch isolation probes passed (2026-12-30). The full suites have not been run since the Custom pricing and Dashboard changes.
+
+Explicit Starter evidence (2026-12-30): `requested-package` 5/5, `trial-pricing` 6/6, `pricing` 26/26, `saas` 24/24, `pending-applications` 5/5 on disposable databases; migration on existing null/Complete/Custom rows left them unchanged; frontend typecheck and build pass; real browser flow from the four signup entries to admin review and a Starter approval.
+
+Limitations:
+- The branch comparison is hidden without Multi-Branch in the interface only ([0007](decisions/0007-multi-branch-access.md)).
+- Admin review does not show the Premium Complete price.
+- An empty selection on an application made before 2026-12-30 may have come from the general button or the Starter card; admin review shows it as a 14-day full Premium trial.
+- Before deploying: `20261230180000_requested_starter` must be applied. Code older than this change cannot read a `STARTER` application, so do not roll the backend back once one exists.
+- Some source comments still say "Basic trial"; behaviour is a Premium trial.
+
+## Phases 12 to 15: not done
+
+| Item | Status | Needed |
+|---|---|---|
+| Neon migrations and production deployment | PENDING | Owner approval |
+| Production price list | PENDING | Publish after deployment, before trials end; otherwise first Custom payments are blocked and cannot be backdated |
+| Email provider | PENDING | Choose provider, implement transport |
+| Legal and disclaimer wording | PENDING | Text from the business owner |
+| AWS hosting | PENDING | Not started |
+| Upgrade test with older data on PostgreSQL 18.7, load test | PENDING / PROPOSED | Tests so far use PostgreSQL 17 |
+| PRA submission, receipt number and QR | BLOCKED | PRA specification, sandbox, token; consultant inputs |
+| Waiter assigned tables and activity | PENDING | No data source |
+| Hardening ideas | PROPOSED | See master plan phase 15 |
+| Online guest payments, yearly billing, payroll | NOT PLANNED | |
+| Staff attendance, including Dashboard widgets | NOT PLANNED | [0011](decisions/0011-staff-attendance-not-planned.md); only if the owner explicitly approves it later |
+| Reservations | UNCONFIRMED | Excluded from one phase only |
+
+## Serverless test hosting limitations
+
+Live events are per instance, sockets reconnect every 300 seconds, and sign-in rate limits are much weaker. Use test data only.

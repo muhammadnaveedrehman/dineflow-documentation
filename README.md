@@ -1,13 +1,19 @@
 # DineFlow Documentation
 
-Product and technical documentation for **DineFlow**, a restaurant management system (RMS).
+The permanent project knowledge for **DineFlow**, a multi-tenant restaurant management SaaS.
 
-## Index
+## Start here
 
-- [Overview](docs/overview.md)
-- [Decision records](docs/decisions/README.md)
+| Document | What it answers |
+|---|---|
+| [Project status](docs/PROJECT_STATUS.md) | What is done, pending or blocked |
+| [Master plan](docs/PROJECT_MASTER_PLAN.md) | Product, architecture, phases and acceptance criteria |
+| [Development rules](docs/DEVELOPMENT_RULES.md) | Mandatory rules and the workflow for new features |
+| [Decision records](docs/decisions/README.md) | Approved technical and business decisions |
+| [Changelog](docs/CHANGELOG.md) | What happened and when |
+| [Overview](docs/overview.md) | One-page introduction |
 
 ## Related repositories
 
-- `dineflow-frontend`: frontend application
-- `dineflow-backend`: backend architecture documentation (no implementation yet)
+- `dineflow-frontend`: React web application
+- `dineflow-backend`: NestJS API and database

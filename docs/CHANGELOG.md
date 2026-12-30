@@ -1,0 +1,48 @@
+# DineFlow Changelog
+
+Newest first. Dates and commits are recorded only where confirmed. `BE` = backend, `FE` = frontend, `DOC` = documentation.
+
+## 2026-12-30
+- Explicit Starter selection is stored at signup and shown in admin review; an application naming no package shows as a 14-day full Premium trial ([decision 0012](decisions/0012-requested-package-at-signup.md)). Trial and pricing unchanged. Migration `20261230180000_requested_starter`, applied locally only. Code not committed.
+- Scope clarification: staff attendance is not planned ([decision 0011](decisions/0011-staff-attendance-not-planned.md)). Staff management and shifts are unchanged.
+- Documentation: project status, development rules, decision records, master plan and this changelog written; outdated READMEs corrected.
+- Premium Custom changed to 1,999 base plus modules; all 14 modules 4,000 (was 5,999 with no base). Dashboard made independent of Reports, with module-aware widgets. Requested package mode saved. BE `daed652`, FE `536d9c9`.
+- Module pricing, price lists, payment validation, package builder, signup selection, trial-expiry pricing rule. BE `12b849a`, FE `46a5078`.
+- Premium Complete and Premium Custom module assignments. BE `f975b02`, FE `c0254b2`.
+- Fiscal and tax work of the previous day verified and pushed. BE `c21f8d4`, FE `685bb17`.
+
+## 2026-12-29
+- Tax treatment options (original or discounted subtotal), tax reporting fixes, disclaimer, fiscal (PRA) foundation. No PRA submission.
+
+## 2026-12-28
+- Inventory, recipes, suppliers, purchases. BE `9b180cf`, FE `e384c72`.
+- Expense management. BE `d11921b`, FE `fff4730`.
+- Customer loyalty and Starter/Premium entitlements (committed 2026-12-29, BE `736f167`, FE `71b90e4`).
+- Landing pricing set: Starter 1,999, second tier 4,999 (then named "Growth"). FE `8c1e504`.
+
+## 2026-12-25
+- Payment idempotency, QR item options, refunds; end-to-end browser testing; landing animations. FE `ab4e1d1`.
+- Vercel Ignored Build Step set.
+- Employee roles, cash register and waiter ordering delivered. BE `83f3b1a`, FE `1613921`.
+
+## 2026-12-24
+- Super Admin dashboard redesign and demo data. BE `c8d5c6b`, FE `f20a641`, `38c4b25`.
+
+## 2026-12-23
+- Design system and branding; landing page, signup and sign-in; account activation and password recovery; temporary Vercel test deployment prepared. BE `e6ba5bf`, `888714f`, `f412c01`; FE `bc13c04`, `273c5db`, `bc55d41`.
+
+## 2026-12-22
+- Restaurant web app features completed, including settings, reports, feedback and Super Admin UI.
+- Backend built from foundation to Super Admin and subscriptions; frontend integrated; security hardening. BE `9299e80` to `d2e4060`.
+- 14-day trial and 3-day grace behaviour established.
+
+## 2026-12-21
+- Guest QR interface fixes, kitchen display, staff management. FE `91edcbe`, `5151ad8`, `c37999f`.
+
+## 2026-12-20
+- Project started; frontend stack approved ([decision 0001](decisions/0001-frontend-stack.md)). DOC `04aa1aa` (initial), `cf63717`. BE initial `7012396`; FE initial `a1c9d50`.
+- Foundation, design system, dashboard, orders, tables and QR, menu, guest ordering. FE `f8fe392` to `975e49c`.
+
+## Unknown
+- Dates and history of package prices before 2026-12-28.
+- Whether the test deployment changed after the pushes of 2026-12-29 and 2026-12-30.

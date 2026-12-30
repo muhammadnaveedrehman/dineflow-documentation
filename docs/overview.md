@@ -1,19 +1,17 @@
 # DineFlow Overview
 
-> Placeholder. To be completed.
-
 ## Purpose
 
-_To be defined._
+A multi-tenant SaaS for restaurants: guests order by table QR code, and the restaurant manages orders, kitchen, staff, cash, inventory, expenses, loyalty and reports.
 
 ## Users and roles
 
-_To be defined._
+Guests; restaurant Owner, Manager, Waiter, Cashier and Kitchen staff; DineFlow Super Admins.
 
 ## Scope
 
-_To be defined._
+See the [master plan](PROJECT_MASTER_PLAN.md). Current state is in [project status](PROJECT_STATUS.md).
 
 ## Out of scope
 
-_To be defined._
+Card or online guest payments, tax advice or filing services, yearly billing, payroll, staff attendance. See [master plan, Not planned](PROJECT_MASTER_PLAN.md#6-not-planned).

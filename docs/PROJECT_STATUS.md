@@ -30,6 +30,69 @@ Compiled from implementation reports, commit history and project discussions. No
 | 14. Dashboard data gaps | COMPLETE, closed by the owner on 2026-12-31 (pushed: BE `fb9906d`, FE `010fa01`; not rolled out) |
 | 15. Hardening ideas | PROPOSED |
 
+## Remaining-work register (authoritative)
+
+Baseline set by the owner on 2026-12-31. This is the only list of remaining work; do not start another status file.
+
+**Every session:** read this register, the [rules](DEVELOPMENT_RULES.md) and related [decisions](decisions/README.md), and check Git before starting. Work only on an explicitly authorised task. Do not ask the owner to repeat a recorded decision, and do not add rejected or unapproved features. A partly done task stays open with what is left written down. When a task is finished, record the date, commit and evidence, move it to the history below, keep the other entries, and report the whole register.
+
+| ID | Task | Status | Completed | Commit |
+|---|---|---|---|---|
+| DW-01 | Documentation update | Pending approval | | |
+| DW-02 | Activity Log Custom dependency | Pending separate task | | |
+| DW-03 | Owner-facing Add Branch screen | Pending separate task | | |
+| DW-04 | Public website Batch B, owner decisions | BLOCKED | | |
+| DW-05 | Public website Batch C, Terms and Privacy | Lawyer and owner review pending | | |
+| DW-06 | Production price list | Pending approval | | |
+
+**DW-01. Documentation update.** Keep the documentation matching Git and source evidence.
+- Depends on: nothing. Approval: commit and push.
+- Evidence so far: status checked against the three repositories and this register added, 2026-12-31 (local, not committed).
+
+**DW-02. Activity log in Premium Custom without Staff management.** The Owner has no complete Activity log screen.
+- Depends on: nothing in the business rules; frontend files `navigation.ts` and `router.tsx` also carry the uncommitted change in O-1. Approval: a separate task; commit and push.
+- Evidence: the API is Owner-only and needs the `activity` entitlement only; the full log is rendered only on the Staff page, which needs `staff`; My account shows six entries (read in source, 2026-12-31).
+- Keep: Premium Complete unchanged, no new package restriction or dependency. Reference: [0005](decisions/0005-module-dependencies.md), phase 11 limitations.
+
+**DW-03. Owner-facing Add Branch screen.**
+- Depends on: the owner confirming the screen's scope (adding only, or also editing and deactivating); same frontend files as O-1. Approval: a separate task; commit and push.
+- Evidence: `POST /restaurants/:id/branches` exists, Owner only, needs `multiBranch`; the frontend only lists branches (read in source, 2026-12-31).
+- Keep: [0007](decisions/0007-multi-branch-access.md); price is per branch, and a branch added within a paid period is charged from the next renewal ([0004](decisions/0004-price-changes-and-payments.md)).
+
+**DW-04. Public website Batch B.** Needs owner answers; nothing is to be invented.
+- Waiting for: real contact details and legal business name; social links; domain; website indexing; Premium badge and marketing copy; pricing presentation; how Multi-Branch is presented (related to DW-03); how the activation link is shared. Email automation stays on hold.
+- Approval: the answers, then implementation, commit and push. The earlier PRA label question is closed by [0008](decisions/0008-tax-and-fiscal-responsibility.md).
+
+**DW-05. Public website Batch C.** Final Terms and Conditions and Privacy Policy.
+- Depends on: owner input and lawyer review. Approval: the final text before publishing; no claim of legal compliance without it. Frontend and backend change together.
+- Evidence: drafts in `legal-drafts/` (outside the repositories). **The drafts are out of date:** they still describe fiscal records, PRA declarations and tax reports, which [0008](decisions/0008-tax-and-fiscal-responsibility.md) removed. Correct them before legal review.
+
+**DW-06. Production price list.** Publish before the first trials end ([0004](decisions/0004-price-changes-and-payments.md)). Separate from public marketing prices.
+- Depends on: production running the current code (13 modules), so O-1 and O-2. Approval: explicit, for any production data.
+
+### Open items outside the six-task baseline
+
+Recorded so they are not lost. They have no DW number unless the owner adds one.
+
+| Ref | Item | Status |
+|---|---|---|
+| O-1 | Tax and fiscal cleanup code in backend and frontend | Done and tested with focused tests, but **not committed or pushed** |
+| O-2 | Production rollout: Neon migrations, deployment | Not authorised |
+| O-3 | Email provider and delivery | On hold |
+| O-4 | AWS hosting | Not started |
+| O-5 | Load test and hardening ideas | Proposed, not approved |
+
+### Completion history (do not reopen)
+
+| Work | Completed | Commits | Evidence and reference |
+|---|---|---|---|
+| Competitor website research (four sites) | Done; no commit | Outside the repositories | `research/dineflow-public-website-research.md` |
+| Public website Batch A | 2026-12-31 | FE `e5da949`; DOC `02ab7d5` | Phase 7 |
+| Phase 14: per-waiter activity, assigned tables | 2026-12-31 | BE `fb9906d`; FE `010fa01`; DOC `02d7587` | Phases 12 to 15 section, [0013](decisions/0013-waiter-table-assignments.md) |
+| Explicit Starter selection | Pushed | BE `8b1f64a`; FE `06ecfaa` | Phase 11, [0012](decisions/0012-requested-package-at-signup.md) |
+| PostgreSQL 18.7 upgrade test | 2026-12-31 | DOC `934fc2c` | Phases 12 to 15 section |
+| Tax and fiscal scope decisions and cleanup | 2026-12-31 (code local, see O-1) | DOC `e92e951`, `e7ec549`; code not committed | Phase 10, [0008](decisions/0008-tax-and-fiscal-responsibility.md), [0014](decisions/0014-fiscal-module-withdrawn.md) |
+
 ## Git, database and production (applies to all phases)
 
 | Repository | Latest commit on `main` | Note |

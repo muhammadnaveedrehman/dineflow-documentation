@@ -139,7 +139,7 @@ The numbers below group the work for this plan. They are **not** historical phas
 | 11 | Premium modules and pricing | Phases 5 and 6; pricing and Dashboard updates | 30 | Later addition |
 | 12 | Production readiness and rollout | None yet | | Pending |
 | 13 | Live PRA integration | Follows Phase 4 prerequisites | | Blocked |
-| 14 | Dashboard data gaps | Part of the Dashboard brief | | Pending; placement proposed |
+| 14 | Dashboard data gaps | Part of the Dashboard brief | 30 | Later addition |
 | 15 | Hardening ideas | None | | Proposed |
 
 Acceptance criteria below were summarised from the briefs and the delivered behaviour. They are the standard for judging changes, not new test results.
@@ -232,10 +232,13 @@ Acceptance: the rollout steps in section 2 are done and verified on the producti
 Depends on: PRA API specification, sandbox access and token; consultant confirmation of rates, payment-mode mapping and credit-note format.
 Acceptance: a sandbox submission succeeds, and receipts show the PRA number and QR.
 
-### Phase 14. Dashboard data gaps (pending)
-Items: waiter assigned tables and per-waiter activity.
-Depends on: a data design that does not exist yet.
-Acceptance: to be defined at approval.
+### Phase 14. Dashboard data gaps
+Depends on: phases 8 and 11.
+
+| Feature | Acceptance criteria |
+|---|---|
+| Per-waiter activity | Attributed only from records that name the person; own activity for the waiter (on their Tables screen, their home); per-waiter lines for the owner only; branch-scoped; no amounts |
+| Waiter assigned tables | The rules of [0013](decisions/0013-waiter-table-assignments.md): many tables per waiter, one waiter per table, owner and branch manager manage, display only, active until released, full history |
 
 ### Phase 15. Hardening ideas (proposed, not approved)
 Search older than the latest 100 orders and activity entries; larger cancellation reports; load testing; shared live events and rate limits across server instances.

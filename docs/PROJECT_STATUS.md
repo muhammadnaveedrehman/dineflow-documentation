@@ -24,21 +24,21 @@ Compiled from implementation reports, commit history and project discussions. No
 | 8. Operations expansion | COMPLETE |
 | 9. Inventory, expenses, loyalty, entitlements | COMPLETE |
 | 10. Tax and fiscal foundation | IMPLEMENTED (nothing is submitted to PRA) |
-| 11. Premium modules and pricing | PARTIALLY COMPLETE (waiter Dashboard widget items; production price list) |
+| 11. Premium modules and pricing | IMPLEMENTED (production price list) |
 | 12. Production readiness and rollout | PENDING |
 | 13. Live PRA integration | BLOCKED |
-| 14. Dashboard data gaps | PENDING |
+| 14. Dashboard data gaps | COMPLETE, closed by the owner on 2026-12-31 (pushed: BE `fb9906d`, FE `010fa01`; not rolled out) |
 | 15. Hardening ideas | PROPOSED |
 
 ## Git, database and production (applies to all phases)
 
 | Repository | Latest commit on `main` | Note |
 |---|---|---|
-| `dineflow-backend` | `daed652` | Uncommitted: requested Starter package (code, migration, test) and documentation edits |
-| `dineflow-frontend` | `536d9c9` | Uncommitted: requested Starter package, admin review label, documentation edit and the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) |
+| `dineflow-backend` | `fb9906d` | Uncommitted: requested Starter package (code, migration, test) and documentation edits |
+| `dineflow-frontend` | `010fa01` | Uncommitted: requested Starter package, admin review label, documentation edit and the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) |
 | `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions |
 
-- **Local database:** all 24 migrations applied, the latest being `20261230180000_requested_starter` (not committed, not on Neon).
+- **Local database:** all 25 migrations applied; `20261230180000_requested_starter` is not committed; `20261230200000_table_assignments` is committed (`fb9906d`). Neither is known to be on Neon.
 - **Neon:** not inspected. Migrations from `20261224090000_employee_roles` onward are presumably not applied. It holds test data only, per the owner (2026-12-28).
 - **Production:** not rolled out. A temporary Vercel test deployment exists; on 2026-12-29 its backend still ran code from before 2026-12-25. Ignored Build Step is set on both projects, so pushes are not expected to deploy. State after the latest pushes is **UNCONFIRMED**.
 
@@ -129,7 +129,7 @@ Commits: backend `c21f8d4`; frontend `685bb17`. Migrations: `20261229150000_fisc
 | Requested package mode, empty Custom | COMPLETE | BE `applications`; FE `register`, `admin` |
 | Explicit Starter selection ([0012](decisions/0012-requested-package-at-signup.md)) | COMPLETE | FE `landing`, `auth`, `admin`; BE `applications`. Local only, uncommitted |
 | Independent Dashboard | COMPLETE | |
-| Module-aware Dashboard widgets | PARTIALLY COMPLETE | Delivered widgets checked with stubbed data on screen and real backend access rules. Waiter assigned tables and activity missing (phase 14) |
+| Module-aware Dashboard widgets | COMPLETE | Delivered widgets checked with stubbed data on screen and real backend access rules; waiter additions are in phase 14 |
 | Production price list | PENDING | Before trials end |
 
 Commits: backend `f975b02`, `12b849a`, `daed652`; frontend `c0254b2`, `46a5078`, `536d9c9`. Migrations: `20261230100000_module_assignments`, `20261230120000_pricing`, `20261230140000_requested_modules`, `20261230160000_requested_mode`.
@@ -137,6 +137,16 @@ Commits: backend `f975b02`, `12b849a`, `daed652`; frontend `c0254b2`, `46a5078`,
 Evidence: full backend 427/427 after module assignment (before pricing). Latest focused: `modules` 20/20, `pricing` 26/26, `trial-pricing` 6/6, `packages` 10/10, `saas` 24/24; frontend unit 24/24 (Phase 6) and `modules.test.ts` 11/11; typecheck and build pass; `requested_mode` compatibility, admin review/approval in a real browser and branch isolation probes passed (2026-12-30). The full suites have not been run since the Custom pricing and Dashboard changes.
 
 Explicit Starter evidence (2026-12-30): `requested-package` 5/5, `trial-pricing` 6/6, `pricing` 26/26, `saas` 24/24, `pending-applications` 5/5 on disposable databases; migration on existing null/Complete/Custom rows left them unchanged; frontend typecheck and build pass; real browser flow from the four signup entries to admin review and a Starter approval.
+
+Waiter activity (2026-12-30): read from order status history, for today in the restaurant's time zone. A waiter sees their own on their Tables screen; the owner also sees one line per waiter on the Dashboard; a manager sees no other person's activity. Evidence: `waiter-activity` 4/4, `roles` 19/19, `api-sweep` 11/11 on disposable databases; typecheck and build pass; both screens checked in a real browser on desktop and mobile. Only order actions are recorded: other table service leaves no trace and is not shown.
+
+Assigned tables evidence (2026-12-30): `table-assignments` 8/8 (including simultaneous requests, roles, branch and restaurant isolation, order taking unaffected), `waiter-activity` 4/4, `api-sweep` 11/11 on disposable databases; typecheck and build pass; assign, reassign, release, history and two waiters' screens checked in a real browser on desktop and mobile. The waiter list refreshes every 30 seconds, not instantly. Multiple branches (2026-12-31, real browser, throwaway two-branch data, 23/23 checks): the owner's selector lists both branches; tables, eligible waiters, assignments and history stay with their branch; a manager of one branch gets no selector, sees only that branch even when the other is forced in browser storage, and is refused (403, or 404 through their own branch) on direct requests for the other.
+
+Numeric table order (2026-12-31): Waiter assignments, "Assigned to you", the waiter's table grid (and menu table picker) and the owner's Tables page sort numbers as numbers (2 before 10); disabled tables stay last on the owner's page. Frontend only. Browser checks: 9/9 for the assignment lists, then 11/11 for the grid and the Tables page (order, disable/enable, QR, table selection, branch filtering); sorting cases 4/4; typecheck and build pass.
+
+Table numbers: the owner supports whole numbers 1 to 999 only (2026-12-31); custom alphanumeric table names are not approved. The Add/Edit form enforces this. The API still accepts 1 to 20 letters, numbers, spaces, hyphens or underscores, and the owner's Tables page would show such a name by its digits only (`T2` or `VIP` as "Table 0"). Such names can only be created outside the form; no change is approved.
+
+Phase 14 closed by the owner on 2026-12-31: per-waiter activity and assigned tables are complete. Staff attendance is not part of it ([0011](decisions/0011-staff-attendance-not-planned.md)).
 
 Limitations:
 - The branch comparison is hidden without Multi-Branch in the interface only ([0007](decisions/0007-multi-branch-access.md)).
@@ -156,7 +166,8 @@ Limitations:
 | AWS hosting | PENDING | Not started |
 | Upgrade test with older data on PostgreSQL 18.7, load test | PENDING / PROPOSED | Tests so far use PostgreSQL 17 |
 | PRA submission, receipt number and QR | BLOCKED | PRA specification, sandbox, token; consultant inputs |
-| Waiter assigned tables and activity | PENDING | No data source |
+| Per-waiter activity | COMPLETE | Pushed. BE `ordering` (`staff-orders/activity`); FE `service`, `dashboard`. No migration |
+| Waiter assigned tables ([0013](decisions/0013-waiter-table-assignments.md)) | COMPLETE | Pushed. BE `table-assignments`; FE `tables` (Waiter assignments tab), `service` (Assigned to you). Migration `20261230200000_table_assignments`, applied locally only |
 | Hardening ideas | PROPOSED | See master plan phase 15 |
 | Online guest payments, yearly billing, payroll | NOT PLANNED | |
 | Staff attendance, including Dashboard widgets | NOT PLANNED | [0011](decisions/0011-staff-attendance-not-planned.md); only if the owner explicitly approves it later |

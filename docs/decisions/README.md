@@ -24,5 +24,6 @@ Approved architecture and business decisions, one file per decision, named `NNNN
 | [0010](0010-backend-stack-and-integration.md) | Backend stack and one integrated system | Accepted |
 | [0011](0011-staff-attendance-not-planned.md) | Staff attendance is not planned | Accepted |
 | [0012](0012-requested-package-at-signup.md) | The package requested at signup | Accepted |
+| [0013](0013-waiter-table-assignments.md) | Waiter table assignments | Accepted |
 
 Records 0002 to 0010 were written on 2026-12-30 from earlier approvals; their dates are the dates of those approvals.

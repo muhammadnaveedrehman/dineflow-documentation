@@ -2,7 +2,16 @@
 
 Newest first. Dates and commits are recorded only where confirmed. `BE` = backend, `FE` = frontend, `DOC` = documentation.
 
+## 2026-12-31
+- Phase 14 committed and pushed: BE `fb9906d`, FE `010fa01`. No manual deployment or production migration.
+- Phase 14 (Dashboard data gaps) closed by the owner. Supported table numbers are 1 to 999; alphanumeric table names are not approved.
+- Waiter table assignments checked in a browser across two branches (owner and manager). No code change.
+- Fixed table order in Waiter assignments and in a waiter's "Assigned to you" list: numbers now sort as numbers (2 before 10), not as text. Frontend only.
+- Same numeric order for the waiter's all-tables grid and the owner's Tables page (disabled tables still last there). Frontend only.
+
 ## 2026-12-30
+- Waiter table assignments ([decision 0013](decisions/0013-waiter-table-assignments.md)): management tab, waiter section, history. Migration `20261230200000_table_assignments`, applied locally only. Committed 2026-12-31.
+- Per-waiter activity on the waiter Tables screen and the owner Dashboard. No migration. Committed 2026-12-31. At this point, waiter assigned tables were not built: assignment rules are needed.
 - Explicit Starter selection is stored at signup and shown in admin review; an application naming no package shows as a 14-day full Premium trial ([decision 0012](decisions/0012-requested-package-at-signup.md)). Trial and pricing unchanged. Migration `20261230180000_requested_starter`, applied locally only. Code not committed.
 - Scope clarification: staff attendance is not planned ([decision 0011](decisions/0011-staff-attendance-not-planned.md)). Staff management and shifts are unchanged.
 - Documentation: project status, development rules, decision records, master plan and this changelog written; outdated READMEs corrected.

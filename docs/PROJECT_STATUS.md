@@ -44,6 +44,7 @@ Baseline set by the owner on 2026-12-31. This is the only list of remaining work
 | DW-04 | Public website Batch B, owner decisions | BLOCKED | | |
 | DW-05 | Public website Batch C, Terms and Privacy | Lawyer and owner review pending | | |
 | DW-06 | Production price list | Pending approval | | |
+| DW-07 | Public pages | COMPLETE, pushed; not rolled out. `/contact` shows SAMPLE details and legal text is a draft | 2026-12-31 | FE `dc4a1d0` |
 
 **DW-01. Documentation update.** Keep the documentation matching Git and source evidence.
 - Depends on: nothing. Approval: commit and push.
@@ -55,10 +56,17 @@ Baseline set by the owner on 2026-12-31. This is the only list of remaining work
 
 **DW-05. Public website Batch C.** Final Terms and Conditions and Privacy Policy.
 - Depends on: owner input and lawyer review. Approval: the final text before publishing; no claim of legal compliance without it. Frontend and backend change together.
-- Evidence: drafts in `legal-drafts/` (outside the repositories). **The drafts are out of date:** they still describe fiscal records, PRA declarations and tax reports, which [0008](decisions/0008-tax-and-fiscal-responsibility.md) removed. Correct them before legal review.
+- Evidence: drafts in `legal-drafts/` (outside the repositories), updated on 2026-12-31 to remove fiscal and tax report wording, with topics checked against the four reviewed websites. `/terms` and `/privacy` show this text **marked as a draft** (FE `dc4a1d0`); the version label is still `draft-1`. Open owner decisions: refunds and cancellation, liability limit, retention after closure, breach notice, legal identity, courts, hosting countries. When the final text is approved, set a new terms version in frontend and backend.
 
 **DW-06. Production price list.** Publish before the first trials end ([0004](decisions/0004-price-changes-and-payments.md)). Separate from public marketing prices.
 - Depends on: production running the current code (13 modules), so O-2. Approval: explicit, for any production data.
+
+**DW-07. Public pages** (from the four-site website review).
+- Scope (owner, 2026-12-31): the home page sections stay; then also a Contact page with sample data, and the other pending pages.
+- Done and pushed (FE `dc4a1d0`): `/features`, six `/features/...` pages, `/pricing` (module prices from the backend), `/about`, `/contact`, and footer and home page links. Evidence: build; unit tests 24/24 (before the later pages); browser checks at 390 and 1366 px.
+- **Before release:** replace the sample contact details in `FE landing/contact-details.ts` (email, phone, business name, address, hours) and set `isSample` to false. The page says they are samples.
+- Also pushed: `/guides` with five guides (dated 2026-12-31, author DineFlow), and draft `/terms` and `/privacy` (DW-05).
+- `/faq` and `/how-it-works` stay as home sections.
 
 ### Open items outside the six-task baseline
 
@@ -90,7 +98,7 @@ Recorded so they are not lost. They have no DW number unless the owner adds one.
 | Repository | Latest commit on `main` | Note |
 |---|---|---|
 | `dineflow-backend` | `5cdbeb1` | All phase 14, Starter and documentation changes pushed. Fiscal withdrawal and tax cleanup, including migration `20261231090000_drop_fiscal`, pushed (2026-12-31) |
-| `dineflow-frontend` | `2c0e191` | All phase 14, Starter, README and public site (Batch A) changes pushed. Public tax wording, fiscal withdrawal and tax cleanup pushed (2026-12-31). Uncommitted and separate: the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file |
+| `dineflow-frontend` | `dc4a1d0` | All phase 14, Starter, README and public site (Batch A) changes pushed. Public tax wording, fiscal withdrawal and tax cleanup pushed (2026-12-31). Uncommitted and separate: the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file |
 | `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions. The 2026-12-31 tax and fiscal documentation updates were committed and pushed to `main` in `e92e951` |
 
 - **Local database:** all 26 migrations applied (the last is `20261231090000_drop_fiscal`, `5cdbeb1`); `20261230180000_requested_starter` (`8b1f64a`) and `20261230200000_table_assignments` (`fb9906d`) are committed. None of these three is known to be on Neon; `20261231090000_drop_fiscal` has been applied to the local database only.

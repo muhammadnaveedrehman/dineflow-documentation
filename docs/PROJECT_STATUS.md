@@ -39,7 +39,7 @@ Baseline set by the owner on 2026-12-31. This is the only list of remaining work
 | ID | Task | Status | Completed | Commit |
 |---|---|---|---|---|
 | DW-01 | Documentation update | Pending approval | | |
-| DW-02 | Activity Log Custom dependency | Pending separate task | | |
+| DW-02 | Activity Log Custom dependency | COMPLETE, pushed; not rolled out | 2026-12-31 | FE `9fb600a` |
 | DW-03 | Owner-facing Add Branch screen | Pending separate task | | |
 | DW-04 | Public website Batch B, owner decisions | BLOCKED | | |
 | DW-05 | Public website Batch C, Terms and Privacy | Lawyer and owner review pending | | |
@@ -48,11 +48,6 @@ Baseline set by the owner on 2026-12-31. This is the only list of remaining work
 **DW-01. Documentation update.** Keep the documentation matching Git and source evidence.
 - Depends on: nothing. Approval: commit and push.
 - Evidence so far: status checked against the three repositories and this register added, 2026-12-31 (`f60f4c9`).
-
-**DW-02. Activity log in Premium Custom without Staff management.** The Owner has no complete Activity log screen.
-- Depends on: nothing in the business rules; nothing else. Approval: a separate task; commit and push.
-- Evidence: the API is Owner-only and needs the `activity` entitlement only; the full log is rendered only on the Staff page, which needs `staff`; My account shows six entries (read in source, 2026-12-31).
-- Keep: Premium Complete unchanged, no new package restriction or dependency. Reference: [0005](decisions/0005-module-dependencies.md), phase 11 limitations.
 
 **DW-03. Owner-facing Add Branch screen.**
 - Depends on: the owner confirming the screen's scope (adding only, or also editing and deactivating). Approval: a separate task; commit and push.
@@ -88,6 +83,7 @@ Recorded so they are not lost. They have no DW number unless the owner adds one.
 | Competitor website research (four sites) | Done; no commit | Outside the repositories | `research/dineflow-public-website-research.md` |
 | Public website Batch A | 2026-12-31 | FE `e5da949`; DOC `02ab7d5` | Phase 7 |
 | Phase 14: per-waiter activity, assigned tables | 2026-12-31 | BE `fb9906d`; FE `010fa01`; DOC `02d7587` | Phases 12 to 15 section, [0013](decisions/0013-waiter-table-assignments.md) |
+| DW-02: Activity log page without Staff management | 2026-12-31 | FE `9fb600a` | Build; unit tests 24/24; stubbed browser check of Custom, Complete and no `activity`. Not checked against the real API or at mobile width. [0005](decisions/0005-module-dependencies.md) |
 | Explicit Starter selection | Pushed | BE `8b1f64a`; FE `06ecfaa` | Phase 11, [0012](decisions/0012-requested-package-at-signup.md) |
 | PostgreSQL 18.7 upgrade test | 2026-12-31 | DOC `934fc2c` | Phases 12 to 15 section |
 | Tax and fiscal scope decisions and cleanup (was O-1) | 2026-12-31, pushed; not rolled out | BE `5cdbeb1`, FE `3235892`; DOC `e92e951`, `e7ec549` | Phase 10, [0008](decisions/0008-tax-and-fiscal-responsibility.md), [0014](decisions/0014-fiscal-module-withdrawn.md) |
@@ -97,7 +93,7 @@ Recorded so they are not lost. They have no DW number unless the owner adds one.
 | Repository | Latest commit on `main` | Note |
 |---|---|---|
 | `dineflow-backend` | `5cdbeb1` | All phase 14, Starter and documentation changes pushed. Fiscal withdrawal and tax cleanup, including migration `20261231090000_drop_fiscal`, pushed (2026-12-31) |
-| `dineflow-frontend` | `3235892` | All phase 14, Starter, README and public site (Batch A) changes pushed. Public tax wording, fiscal withdrawal and tax cleanup pushed (2026-12-31). Uncommitted and separate: the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file |
+| `dineflow-frontend` | `9fb600a` | All phase 14, Starter, README and public site (Batch A) changes pushed. Public tax wording, fiscal withdrawal and tax cleanup pushed (2026-12-31). Uncommitted and separate: the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file |
 | `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions. The 2026-12-31 tax and fiscal documentation updates were committed and pushed to `main` in `e92e951` |
 
 - **Local database:** all 26 migrations applied (the last is `20261231090000_drop_fiscal`, `5cdbeb1`); `20261230180000_requested_starter` (`8b1f64a`) and `20261230200000_table_assignments` (`fb9906d`) are committed. None of these three is known to be on Neon; `20261231090000_drop_fiscal` has been applied to the local database only.
@@ -228,7 +224,7 @@ The remaining fiscal code and the fiscal tables were removed later the same day,
 Known limitations (found by reading the code on 2026-12-31, not run in a browser). Each needs a separate owner-approved task; approved dependencies ([0005](decisions/0005-module-dependencies.md)), prices and entitlements are unchanged.
 
 - **Multi-Branch:** the backend can create a branch, but the restaurant application has no Owner-facing "Add branch" screen, so owners cannot create branches themselves. The public feature card stays "Coming soon". The package builder still offers the module.
-- **Activity log in Premium Custom:** the module has no dependency, so it can be selected without Staff management. The API gives an Owner with the entitlement the full log, but the application's complete Activity log screen is part of the Staff page, which needs Staff management. Without it, My account shows only a compact list of six entries, and the Dashboard widget shows recent entries only when the Dashboard module is also included. Premium Complete includes Staff management and is not affected.
+- **Activity log in Premium Custom:** resolved 2026-12-31 (FE `9fb600a`): without Staff management the Owner has a separate Activity log page.
 
 Waiter activity (2026-12-30): read from order status history, for today in the restaurant's time zone. A waiter sees their own on their Tables screen; the owner also sees one line per waiter on the Dashboard; a manager sees no other person's activity. Evidence: `waiter-activity` 4/4, `roles` 19/19, `api-sweep` 11/11 on disposable databases; typecheck and build pass; both screens checked in a real browser on desktop and mobile. Only order actions are recorded: other table service leaves no trace and is not shown.
 

@@ -3,6 +3,8 @@
 Newest first. Dates and commits are recorded only where confirmed. `BE` = backend, `FE` = frontend, `DOC` = documentation.
 
 ## 2026-12-31
+- Public website corrections (Batch A) committed and pushed: FE `e5da949`. Navigation and section links, verified feature descriptions and package labels, removal of the Point of Sale card and outdated "coming soon" wording, removal, before commit, of the standalone Activity Log card added earlier in the batch (Activity log stays listed under Premium Complete), expiry and application explanations, empty contact and social placeholders removed, page titles, description metadata and `robots.txt`. Typecheck, build and focused browser checks passed. No manual deployment.
+- Known limitations recorded, no code or rule change: there is no Owner-facing "Add branch" screen; a Premium Custom package with Activity log but without Staff management has no complete Activity log screen.
 - Phase 12, upgrade test on PostgreSQL 18.7 passed locally: 10 baseline migrations with synthetic data, then the other 15; data unchanged, schema identical to a fresh database. No Neon or production access, no code change. Phase 12 remains pending.
 - Explicit Starter selection committed and pushed: BE `8b1f64a`, FE `06ecfaa`. No manual deployment or production migration.
 - Phase 14 committed and pushed: BE `fb9906d`, FE `010fa01`. No manual deployment or production migration.

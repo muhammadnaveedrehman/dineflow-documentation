@@ -35,7 +35,7 @@ Compiled from implementation reports, commit history and project discussions. No
 | Repository | Latest commit on `main` | Note |
 |---|---|---|
 | `dineflow-backend` | `d893998` | All phase 14, Starter and documentation changes pushed; nothing uncommitted (2026-12-31) |
-| `dineflow-frontend` | `25cc4d0` | All phase 14, Starter and README changes pushed. Uncommitted: only the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file (2026-12-31) |
+| `dineflow-frontend` | `e5da949` | All phase 14, Starter, README and public site (Batch A) changes pushed. Uncommitted: only the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file (2026-12-31) |
 | `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions |
 
 - **Local database:** all 25 migrations applied; `20261230180000_requested_starter` (`8b1f64a`) and `20261230200000_table_assignments` (`fb9906d`) are committed. Neither is known to be on Neon.
@@ -87,10 +87,22 @@ Limitations: activity-log and order search cover the latest 100 entries (recorde
 | Landing page, signup, sign-in, legal acceptance | COMPLETE | FE `landing`, `register`, `auth` |
 | Activation links | COMPLETE | Link is shown to the admin |
 | Password reset | IMPLEMENTED | Reports "not available" without email |
-| Email delivery | PENDING | No provider or transport (BE `mail`) |
-| Final Terms and Privacy text | PENDING | Placeholder, version `draft-1` |
+| Email delivery | PENDING | On hold. No provider or transport (BE `mail`), so no automated email |
+| Final Terms and Privacy text | PENDING | Placeholder, version `draft-1`. Needs owner input and lawyer review |
+| Public website corrections, Batch A | COMPLETE | FE `landing`, `auth`, `index.html`, `public/robots.txt`. Commit `e5da949`, pushed; not rolled out |
+| Contact details and legal business identity | PENDING | Owner input. Empty contact and social placeholders are hidden, so the site shows no contact route |
+| Domain | PENDING | Owner decision |
+| Approval-link delivery method | PENDING | Owner decision. The link is shown to the Super Admin and is valid for 7 days |
+| Public wording for PRA | PENDING | Owner decision. Nothing is submitted to PRA |
+| Production price list publication | PENDING | Owner approval, see phases 11 and 12 |
 
 Commits: `bc13c04`, `e6ba5bf`, `888714f`, `ab4e1d1`, `8c1e504`. Migration: `20261223140000_password_reset_terms`. Evidence: backend 289/289 and browser 15/15 (2026-12-23).
+
+Batch A (2026-12-31, commit `e5da949`, nine frontend files): corrected navigation and section links (including direct links such as `#pricing`); feature descriptions and package labels checked against the product; removed the Point of Sale card and the outdated "coming soon" wording for inventory and expenses; removed the standalone Activity Log card before commit (it was added earlier in the batch; Activity log stays in the Premium Complete list); Multi-Branch stays "Coming soon"; the expiry FAQ explains the read-only sections; the application and owner set-up steps are explained without naming a delivery method; empty contact and social placeholders removed; page titles, description and social text metadata added; `robots.txt` disallows private paths.
+
+Batch A evidence: typecheck and production build pass. Browser checks at 390, 768 and 1366 px: first run 46 passed and 1 failed (header wrapping at 768 px); after the header correction the targeted width checks passed (390, 768, 1023, 1024 and 1366 px), and the other 46 were not rerun. After removing the Activity Log card, checks at 390, 768 and 1366 px passed. The application success message was checked with the request answered by a stub, so no data was written. Not checked: dark mode and the security headers on a deployment.
+
+Not changed by Batch A: the "Most Popular" label on Premium Complete, the package builder's content, prices and legal placeholders.
 
 ## Phase 8: operations expansion (COMPLETE)
 
@@ -137,6 +149,11 @@ Commits: backend `f975b02`, `12b849a`, `daed652`; frontend `c0254b2`, `46a5078`,
 Evidence: full backend 427/427 after module assignment (before pricing). Latest focused: `modules` 20/20, `pricing` 26/26, `trial-pricing` 6/6, `packages` 10/10, `saas` 24/24; frontend unit 24/24 (Phase 6) and `modules.test.ts` 11/11; typecheck and build pass; `requested_mode` compatibility, admin review/approval in a real browser and branch isolation probes passed (2026-12-30). The full suites have not been run since the Custom pricing and Dashboard changes.
 
 Explicit Starter evidence (2026-12-30): `requested-package` 5/5, `trial-pricing` 6/6, `pricing` 26/26, `saas` 24/24, `pending-applications` 5/5 on disposable databases; migration on existing null/Complete/Custom rows left them unchanged; frontend typecheck and build pass; real browser flow from the four signup entries to admin review and a Starter approval.
+
+Known limitations (found by reading the code on 2026-12-31, not run in a browser). Each needs a separate owner-approved task; approved dependencies ([0005](decisions/0005-module-dependencies.md)), prices and entitlements are unchanged.
+
+- **Multi-Branch:** the backend can create a branch, but the restaurant application has no Owner-facing "Add branch" screen, so owners cannot create branches themselves. The public feature card stays "Coming soon". The package builder still offers the module.
+- **Activity log in Premium Custom:** the module has no dependency, so it can be selected without Staff management. The API gives an Owner with the entitlement the full log, but the application's complete Activity log screen is part of the Staff page, which needs Staff management. Without it, My account shows only a compact list of six entries, and the Dashboard widget shows recent entries only when the Dashboard module is also included. Premium Complete includes Staff management and is not affected.
 
 Waiter activity (2026-12-30): read from order status history, for today in the restaurant's time zone. A waiter sees their own on their Tables screen; the owner also sees one line per waiter on the Dashboard; a manager sees no other person's activity. Evidence: `waiter-activity` 4/4, `roles` 19/19, `api-sweep` 11/11 on disposable databases; typecheck and build pass; both screens checked in a real browser on desktop and mobile. Only order actions are recorded: other table service leaves no trace and is not shown.
 

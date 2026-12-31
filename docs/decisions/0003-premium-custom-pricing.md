@@ -3,6 +3,7 @@
 - Status: Accepted (supersedes the earlier list without a base fee)
 - Date: 2026-12-30
 - Decider: Project owner
+- Superseded in part by [0014](0014-fiscal-module-withdrawn.md) (2026-12-31): `fiscal` is no longer sold; 13 modules total 3,600 and the maximum is 5,599. The text below is the earlier approval.
 
 ## Context
 

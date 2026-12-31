@@ -3,6 +3,7 @@
 - Status: Accepted (amended 2026-12-30)
 - Date: 2026-12-30
 - Decider: Project owner
+- Superseded in part by [0014](0014-fiscal-module-withdrawn.md) (2026-12-31): the `fiscal` module is no longer sold.
 
 ## Context
 

@@ -1,6 +1,6 @@
 # DineFlow Master Plan
 
-**Last updated:** 2026-12-30
+**Last updated:** 2026-12-31
 
 The permanent description of what DineFlow is, what has been approved, and in what phases it is built.
 
@@ -35,7 +35,7 @@ It is management software. It does not process guest card payments and is not a 
 2. A guest (by QR) or a waiter places an order for a table.
 3. The order is confirmed, prepared on the kitchen display, marked ready and served. It can be cancelled according to the order rules.
 4. Payment is recorded in the cash register. Full refunds are supported.
-5. Stock is consumed by recipes, expenses are recorded, and reports summarise sales, tax and estimated profit.
+5. Stock is consumed by recipes, expenses are recorded, and reports summarise sales and estimated profit.
 6. Guests leave feedback; loyalty points are earned and redeemed.
 
 ## 2. Architecture
@@ -56,14 +56,14 @@ It is management software. It does not process guest card payments and is not a 
 
 ### Backend requirements
 
-- Authoritative for pricing, entitlements, tax calculation and permissions.
+- Authoritative for pricing, entitlements, permissions and the tax amount on each order.
 - Validates all input; safe against repeated requests for orders, payments, stock and points.
-- Keeps history for payments, cash, price lists, module changes, fiscal documents and activity.
+- Keeps history for payments, cash, price lists, module changes and activity.
 
 ### Database and migration requirements
 
-- PostgreSQL; schema changes only through new, additive Prisma migrations. Applied migrations are not edited.
-- Migrations stay compatible with the running version. Historical financial and fiscal data is not rewritten.
+- PostgreSQL; schema changes only through new, additive Prisma migrations. Applied migrations are not edited. One approved exception to "additive": `20261231090000_drop_fiscal` removes the empty fiscal tables ([0008](decisions/0008-tax-and-fiscal-responsibility.md)).
+- Migrations stay compatible with the running version. Historical financial data is not rewritten.
 - Develop against the local database. Neon changes need explicit approval.
 
 ### Security and entitlement rules
@@ -81,7 +81,6 @@ Current: a temporary Vercel test deployment. Target: production on AWS. Steps be
 2. Deploy backend and frontend.
 3. Create the first Super Admin and publish the current module price list, before any trial ends.
 4. Configure an email provider and final legal texts.
-5. For fiscal customers: encryption key and an always-on fiscal worker with a static outbound IP.
 
 Details: `DEPLOYMENT.md` in the backend repository.
 
@@ -99,15 +98,15 @@ Details: `DEPLOYMENT.md` in the backend repository.
 
 ## 4. Packages, modules and payments
 
-Packages and prices: [0002](decisions/0002-packages-and-billing.md), [0003](decisions/0003-premium-custom-pricing.md), [0004](decisions/0004-price-changes-and-payments.md). Trial and expiry: [0006](decisions/0006-trial-expiry-and-downgrade.md).
+Packages and prices: [0002](decisions/0002-packages-and-billing.md), [0003](decisions/0003-premium-custom-pricing.md), [0004](decisions/0004-price-changes-and-payments.md). Trial and expiry: [0006](decisions/0006-trial-expiry-and-downgrade.md). Fiscal withdrawal: [0014](decisions/0014-fiscal-module-withdrawn.md).
 
 | Package | PKR per branch/month |
 |---|---:|
 | Starter | 1,999 |
 | Premium Complete | 4,999 |
-| Premium Custom | 1,999 + modules (4,000 for all 14, maximum 5,999) |
+| Premium Custom | 1,999 + modules (3,600 for all 13, maximum 5,599) |
 
-The 14 modules are Dashboard, Reports, Kitchen display, Waiter ordering, Staff management, Cash register, Shifts, Customer loyalty, PRA fiscal integration, Inventory and purchasing, Expenses, Guest feedback, Activity log and Multiple branches. Dependencies ([0005](decisions/0005-module-dependencies.md)): waiter and shifts need staff; loyalty and fiscal need cash register.
+The 13 modules are Dashboard, Reports, Kitchen display, Waiter ordering, Staff management, Cash register, Shifts, Customer loyalty, Inventory and purchasing, Expenses, Guest feedback, Activity log and Multiple branches. Dependencies ([0005](decisions/0005-module-dependencies.md)): waiter and shifts need staff; loyalty needs cash register.
 
 **Payment methods**
 
@@ -117,7 +116,7 @@ The 14 modules are Dashboard, Reports, Kitchen display, Waiter ordering, Staff m
 | Restaurant pays DineFlow | Recorded manually and verified by a Super Admin |
 | Expenses and supplier payments | Cash register, cash, bank, other |
 
-**Tax.** The restaurant configures tax and carries all obligations ([0008](decisions/0008-tax-and-fiscal-responsibility.md)).
+**Tax.** DineFlow only displays the tax amount on restaurant bills. The Owner sets and changes the tax rate, and the amount is calculated solely to support that display. The restaurant is responsible for rate decisions, accuracy, registration, compliance, returns, filing and payments ([0008](decisions/0008-tax-and-fiscal-responsibility.md)). The Fiscal/PRA module is not sold or included in any package ([0014](decisions/0014-fiscal-module-withdrawn.md)).
 
 ## 5. Phases
 
@@ -135,10 +134,10 @@ The numbers below group the work for this plan. They are **not** historical phas
 | 7 | Public site and account activation | Landing/auth Phases 1 to 3 | 23 to 25 | Original |
 | 8 | Operations expansion | Unnumbered tasks | 24 to 25 | Later addition |
 | 9 | Inventory, expenses, loyalty, entitlements | New series Phases 1 to 3 | 28 | Later addition |
-| 10 | Tax and fiscal foundation | Phase 4 | 29 to 30 | Later addition |
+| 10 | Tax on bills (fiscal withdrawn) | Phase 4 | 29 to 31 | Later addition |
 | 11 | Premium modules and pricing | Phases 5 and 6; pricing and Dashboard updates | 30 | Later addition |
 | 12 | Production readiness and rollout | None yet | | Pending |
-| 13 | Live PRA integration | Follows Phase 4 prerequisites | | Blocked |
+| 13 | Live PRA integration | Follows Phase 4 prerequisites | | Not planned |
 | 14 | Dashboard data gaps | Part of the Dashboard brief | 30 | Later addition |
 | 15 | Hardening ideas | None | | Proposed |
 
@@ -207,10 +206,10 @@ Depends on: phases 4, 5 and 8 (cash register for cash expenses and loyalty).
 | Customer loyalty | Reuses customer and order records; points cannot duplicate on retries |
 | Starter/Premium entitlements | Starter QR ordering keeps working; Premium APIs refuse non-Premium restaurants; no data deleted |
 
-### Phase 10. Tax and fiscal foundation
+### Phase 10. Tax on bills
 Depends on: phase 8.
-Features: tax settings and treatment, tax report and exports, disclaimer, fiscal (PRA) records, settings and worker, eligibility declaration.
-Acceptance: new orders snapshot their tax; history never changes; no record is shown as submitted without a real submission.
+Features: the owner's tax rate setting, and the tax amount worked out, saved and shown on bills. The fiscal records and tax reports first built in this phase are removed ([0008](decisions/0008-tax-and-fiscal-responsibility.md), [0014](decisions/0014-fiscal-module-withdrawn.md)).
+Acceptance: each order saves its tax amount and history never changes; bills show it; reports and exports show no tax figures; there is no tax report, fiscal record or PRA function.
 
 ### Phase 11. Premium modules and pricing
 Depends on: phase 9 entitlements.
@@ -228,9 +227,8 @@ Depends on: owner approvals.
 Items: production migrations and deployment; price list publication; email provider and mail transport; final Terms, Privacy and disclaimer text; AWS hosting; testing an upgrade of older data on the production PostgreSQL version.
 Acceptance: the rollout steps in section 2 are done and verified on the production system.
 
-### Phase 13. Live PRA integration (blocked)
-Depends on: PRA API specification, sandbox access and token; consultant confirmation of rates, payment-mode mapping and credit-note format.
-Acceptance: a sandbox submission succeeds, and receipts show the PRA number and QR.
+### Phase 13. Live PRA integration (not planned)
+Withdrawn by [0008](decisions/0008-tax-and-fiscal-responsibility.md), amended 2026-12-31.
 
 ### Phase 14. Dashboard data gaps
 Depends on: phases 8 and 11.
@@ -245,7 +243,7 @@ Search older than the latest 100 orders and activity entries; larger cancellatio
 
 ## 6. Not planned
 
-Card or online guest payments; yearly billing; payroll and employee performance; **staff attendance**, including attendance widgets ([0011](decisions/0011-staff-attendance-not-planned.md)). Attendance can only be reconsidered if the project owner explicitly approves it. Staff management and shift management remain in scope. Reservations were excluded from the Super Admin scope; whether they are excluded from the whole product is **unconfirmed**.
+Tax reports, tax exports, fiscal records, credit notes, PRA integration or submission, tax advice and any other tax service ([0008](decisions/0008-tax-and-fiscal-responsibility.md)); card or online guest payments; yearly billing; payroll and employee performance; **staff attendance**, including attendance widgets ([0011](decisions/0011-staff-attendance-not-planned.md)). Attendance can only be reconsidered if the project owner explicitly approves it. Staff management and shift management remain in scope. Reservations were excluded from the Super Admin scope; whether they are excluded from the whole product is **unconfirmed**.
 
 ## 7. Adding a feature
 

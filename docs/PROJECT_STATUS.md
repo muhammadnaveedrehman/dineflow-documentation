@@ -23,10 +23,10 @@ Compiled from implementation reports, commit history and project discussions. No
 | 7. Public site and activation | PARTIALLY COMPLETE (email delivery and final legal text missing) |
 | 8. Operations expansion | COMPLETE |
 | 9. Inventory, expenses, loyalty, entitlements | COMPLETE |
-| 10. Tax and fiscal foundation | IMPLEMENTED (nothing is submitted to PRA) |
-| 11. Premium modules and pricing | IMPLEMENTED (production price list) |
+| 10. Tax on bills | IMPLEMENTED (fiscal, tax reports and fiscal tables removed locally, not committed) |
+| 11. Premium modules and pricing | IMPLEMENTED (production price list; fiscal withdrawal local, not committed) |
 | 12. Production readiness and rollout | PENDING |
-| 13. Live PRA integration | BLOCKED |
+| 13. Live PRA integration | NOT PLANNED ([0008](decisions/0008-tax-and-fiscal-responsibility.md), amended 2026-12-31) |
 | 14. Dashboard data gaps | COMPLETE, closed by the owner on 2026-12-31 (pushed: BE `fb9906d`, FE `010fa01`; not rolled out) |
 | 15. Hardening ideas | PROPOSED |
 
@@ -34,11 +34,11 @@ Compiled from implementation reports, commit history and project discussions. No
 
 | Repository | Latest commit on `main` | Note |
 |---|---|---|
-| `dineflow-backend` | `d893998` | All phase 14, Starter and documentation changes pushed; nothing uncommitted (2026-12-31) |
-| `dineflow-frontend` | `e5da949` | All phase 14, Starter, README and public site (Batch A) changes pushed. Uncommitted: only the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file (2026-12-31) |
-| `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions |
+| `dineflow-backend` | `d893998` | All phase 14, Starter and documentation changes pushed. **Local only, uncommitted (2026-12-31):** fiscal withdrawal and tax cleanup, including migration `20261231090000_drop_fiscal` (phases 10 and 11) |
+| `dineflow-frontend` | `e5da949` | All phase 14, Starter, README and public site (Batch A) changes pushed. **Local only, uncommitted (2026-12-31):** public tax wording, fiscal withdrawal and tax cleanup (phases 7, 10 and 11). Also uncommitted and separate: the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file |
+| `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions. The 2026-12-31 tax and fiscal documentation updates are local, uncommitted |
 
-- **Local database:** all 25 migrations applied; `20261230180000_requested_starter` (`8b1f64a`) and `20261230200000_table_assignments` (`fb9906d`) are committed. Neither is known to be on Neon.
+- **Local database:** all 26 migrations applied (the last, `20261231090000_drop_fiscal`, is not committed); `20261230180000_requested_starter` (`8b1f64a`) and `20261230200000_table_assignments` (`fb9906d`) are committed. None of these three is known to be on Neon; `20261231090000_drop_fiscal` has been applied to the local database only.
 - **Neon:** not inspected. Migrations from `20261224090000_employee_roles` onward are presumably not applied. It holds test data only, per the owner (2026-12-28).
 - **Production:** not rolled out. A temporary Vercel test deployment exists; on 2026-12-29 its backend still ran code from before 2026-12-25. Ignored Build Step is set on both projects, so pushes are not expected to deploy. State after the latest pushes is **UNCONFIRMED**.
 
@@ -93,7 +93,8 @@ Limitations: activity-log and order search cover the latest 100 entries (recorde
 | Contact details and legal business identity | PENDING | Owner input. Empty contact and social placeholders are hidden, so the site shows no contact route |
 | Domain | PENDING | Owner decision |
 | Approval-link delivery method | PENDING | Owner decision. The link is shown to the Super Admin and is valid for 7 days |
-| Public wording for PRA | PENDING | Owner decision. Nothing is submitted to PRA |
+| Public tax wording | IMPLEMENTED | Owner decision [0008](decisions/0008-tax-and-fiscal-responsibility.md): DineFlow only displays the tax amount on bills. Landing page and package builder corrected locally (2026-12-31); sign-up needs no wording change now that the module is gone. Not committed or deployed |
+| Fiscal module withdrawn from sale | IMPLEMENTED | Owner decision [0014](decisions/0014-fiscal-module-withdrawn.md), see phase 11. Local only |
 | Production price list publication | PENDING | Owner approval, see phases 11 and 12 |
 
 Commits: `bc13c04`, `e6ba5bf`, `888714f`, `ab4e1d1`, `8c1e504`. Migration: `20261223140000_password_reset_terms`. Evidence: backend 289/289 and browser 15/15 (2026-12-23).
@@ -122,15 +123,23 @@ Commits: backend `c8d5c6b`, `83f3b1a`; frontend `f20a641`, `38c4b25`, `1613921`.
 | Expenses | `expenses` | `20261228150000_expense_management` | `d11921b`; `fff4730` | 366/366, frontend 9/9, browser 15/15 |
 | Loyalty and entitlements | `loyalty` | `20261229090000_customer_loyalty` | `736f167`; `71b90e4` | 388/388, loyalty 12/12 |
 
-## Phase 10: tax and fiscal foundation (IMPLEMENTED)
+## Phase 10: tax on bills (IMPLEMENTED)
 
 | Feature | Status | Notes |
 |---|---|---|
-| Tax settings, treatment, report, exports | COMPLETE | BE `reports`, `settings`, `common`; FE `tax` |
-| Disclaimer | IMPLEMENTED | Wording is draft |
-| Fiscal records, screens, worker | IMPLEMENTED | BE `fiscal`; FE `fiscal`. Records queue only; no PRA gateway |
+| Tax settings and the tax amount on bills | COMPLETE | BE `settings`, `ordering`, `loyalty`; FE `settings`, `orders`, `tables`, `customer` |
+| Responsibility notice beside the tax rate setting | IMPLEMENTED | Wording is draft |
+| Tax figures in the sales report and exports | NOT PLANNED | Removed locally 2026-12-31 |
+| Tax report and exports | NOT PLANNED | Removed locally 2026-12-31 |
+| Fiscal records, screens, APIs, worker | NOT PLANNED | Removed locally 2026-12-31 |
 
-Commits: backend `c21f8d4`; frontend `685bb17`. Migrations: `20261229150000_fiscal_invoicing`, `20261229180000_tax_treatment`. Evidence: fiscal 9/9, frontend browser 42/42, manual browser verification passed (2026-12-30). Fiscal records stay readable without the fiscal module.
+Originally delivered: backend `c21f8d4`; frontend `685bb17`; migrations `20261229150000_fiscal_invoicing`, `20261229180000_tax_treatment` (evidence then: fiscal 9/9, frontend browser 42/42, manual check 2026-12-30).
+
+Cleanup (2026-12-31, [0008](decisions/0008-tax-and-fiscal-responsibility.md)): local only, not committed or deployed. Removed the fiscal code, the tax report and its exports, the sales report's tax column, and the six fiscal tables with their triggers, functions and types (migration `20261231090000_drop_fiscal`, applied to the local database; it stops without changing anything if a fiscal table holds a row). Order tax data is unchanged. Super Admin price history shows no fiscal line; the stored price lists keep it.
+
+Evidence (focused tests only): on disposable databases the upgrade with empty tables succeeded with no schema drift, and refused to run with a row present; `tax` 4/4, `reports` 14/14, `api-sweep` 11/11, `loyalty` 12/12, `settings` 13/13, `modules` 20/20, `qr-refunds` 11/11; `pricing` 26/26 and `management` 15/15 from the earlier cleanup step; frontend unit 24/24, typecheck and build; browser checks of the sales report, tax setting and notice, a historical bill, price history and package builder (first run 7/8: the sales table is not drawn for a period without sales; its check passed on a 30-day range). The tax rate was set and changed in the API tests, not in the browser. The full backend suite was not run.
+
+Release notes: ship frontend and backend together. Once this migration is applied, backend code that still has fiscal functions fails on refunds and payment reversals, so do not roll back past this change. Neon was not inspected.
 
 ## Phase 11: Premium modules and pricing
 
@@ -149,6 +158,10 @@ Commits: backend `f975b02`, `12b849a`, `daed652`; frontend `c0254b2`, `46a5078`,
 Evidence: full backend 427/427 after module assignment (before pricing). Latest focused: `modules` 20/20, `pricing` 26/26, `trial-pricing` 6/6, `packages` 10/10, `saas` 24/24; frontend unit 24/24 (Phase 6) and `modules.test.ts` 11/11; typecheck and build pass; `requested_mode` compatibility, admin review/approval in a real browser and branch isolation probes passed (2026-12-30). The full suites have not been run since the Custom pricing and Dashboard changes.
 
 Explicit Starter evidence (2026-12-30): `requested-package` 5/5, `trial-pricing` 6/6, `pricing` 26/26, `saas` 24/24, `pending-applications` 5/5 on disposable databases; migration on existing null/Complete/Custom rows left them unchanged; frontend typecheck and build pass; real browser flow from the four signup entries to admin review and a Starter approval.
+
+Fiscal withdrawal (2026-12-31, [0014](decisions/0014-fiscal-module-withdrawn.md)): 13 modules, 3,600 together, Custom maximum 5,599, Complete unchanged at 4,999. BE `subscriptions`; FE `admin`, `landing`. Local only: not committed or deployed, no migration and no database write. Before the change the local database held no fiscal assignment, application, profile, record or price snapshot; Neon was not inspected. Evidence: on disposable databases `pricing` 26/26, `trial-pricing` 6/6, `modules` 20/20, `fiscal` 13/13, `api-sweep` 11/11, `requested-package` 5/5; frontend unit 32/32 and typecheck; browser checks of the package builder, sign-up and Super Admin pricing 10/10. The full backend suite was not run.
+
+The remaining fiscal code and the fiscal tables were removed later the same day, see phase 10; the changes and test figures in the paragraph above are from before that.
 
 Known limitations (found by reading the code on 2026-12-31, not run in a browser). Each needs a separate owner-approved task; approved dependencies ([0005](decisions/0005-module-dependencies.md)), prices and entitlements are unchanged.
 
@@ -183,7 +196,7 @@ Limitations:
 | AWS hosting | PENDING | Not started |
 | Upgrade test with older data on PostgreSQL 18.7 | COMPLETE | Run locally on 2026-12-31, see below. Does not complete phase 12 |
 | Load test | PROPOSED | Other tests use PostgreSQL 17 |
-| PRA submission, receipt number and QR | BLOCKED | PRA specification, sandbox, token; consultant inputs |
+| PRA submission, receipt number and QR | NOT PLANNED | [0008](decisions/0008-tax-and-fiscal-responsibility.md), amended 2026-12-31 |
 | Per-waiter activity | COMPLETE | Pushed. BE `ordering` (`staff-orders/activity`); FE `service`, `dashboard`. No migration |
 | Waiter assigned tables ([0013](decisions/0013-waiter-table-assignments.md)) | COMPLETE | Pushed. BE `table-assignments`; FE `tables` (Waiter assignments tab), `service` (Assigned to you). Migration `20261230200000_table_assignments`, applied locally only |
 | Hardening ideas | PROPOSED | See master plan phase 15 |

@@ -3,6 +3,7 @@
 Newest first. Dates and commits are recorded only where confirmed. `BE` = backend, `FE` = frontend, `DOC` = documentation.
 
 ## 2026-12-31
+- Working branch selector pushed (FE `2c0e191`): owners and managers with more than one branch can switch branches from the header. No backend change. Not rolled out.
 - DW-03 pushed (FE `b6ab559`): Owner-only Branches page with Add branch. No backend, price or entitlement change. Switching the working branch is still not possible. Not rolled out.
 - DW-02 pushed (FE `9fb600a`): Owner-only Activity log page for packages with Activity log but without Staff management. Premium Complete unchanged; no backend change. Not rolled out.
 - Tax and fiscal cleanup committed and pushed: BE `5cdbeb1`, FE `3235892`. Earlier "local only" notes below describe the state before this. No manual deployment; no Neon or production access.

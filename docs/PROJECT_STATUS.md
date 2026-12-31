@@ -36,7 +36,7 @@ Compiled from implementation reports, commit history and project discussions. No
 |---|---|---|
 | `dineflow-backend` | `d893998` | All phase 14, Starter and documentation changes pushed. **Local only, uncommitted (2026-12-31):** fiscal withdrawal and tax cleanup, including migration `20261231090000_drop_fiscal` (phases 10 and 11) |
 | `dineflow-frontend` | `e5da949` | All phase 14, Starter, README and public site (Batch A) changes pushed. **Local only, uncommitted (2026-12-31):** public tax wording, fiscal withdrawal and tax cleanup (phases 7, 10 and 11). Also uncommitted and separate: the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file |
-| `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions. The 2026-12-31 tax and fiscal documentation updates are local, uncommitted |
+| `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions. The 2026-12-31 tax and fiscal documentation updates were committed and pushed to `main` in `e92e951` |
 
 - **Local database:** all 26 migrations applied (the last, `20261231090000_drop_fiscal`, is not committed); `20261230180000_requested_starter` (`8b1f64a`) and `20261230200000_table_assignments` (`fb9906d`) are committed. None of these three is known to be on Neon; `20261231090000_drop_fiscal` has been applied to the local database only.
 - **Neon:** not inspected. Migrations from `20261224090000_employee_roles` onward are presumably not applied. It holds test data only, per the owner (2026-12-28).

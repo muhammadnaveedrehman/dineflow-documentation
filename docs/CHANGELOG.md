@@ -3,6 +3,7 @@
 Newest first. Dates and commits are recorded only where confirmed. `BE` = backend, `FE` = frontend, `DOC` = documentation.
 
 ## 2026-12-31
+- Activity log page, Add branch and the branch selector checked against the real backend on a throwaway database (Premium Custom owner): sign-in entry listed, duplicate code refused, branch added, branch switched and Tables opened. No code change.
 - Working branch selector pushed (FE `2c0e191`): owners and managers with more than one branch can switch branches from the header. No backend change. Not rolled out.
 - DW-03 pushed (FE `b6ab559`): Owner-only Branches page with Add branch. No backend, price or entitlement change. Switching the working branch is still not possible. Not rolled out.
 - DW-02 pushed (FE `9fb600a`): Owner-only Activity log page for packages with Activity log but without Staff management. Premium Complete unchanged; no backend change. Not rolled out.

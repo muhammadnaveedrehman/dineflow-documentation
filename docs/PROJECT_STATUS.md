@@ -78,9 +78,9 @@ Recorded so they are not lost. They have no DW number unless the owner adds one.
 | Competitor website research (four sites) | Done; no commit | Outside the repositories | `research/dineflow-public-website-research.md` |
 | Public website Batch A | 2026-12-31 | FE `e5da949`; DOC `02ab7d5` | Phase 7 |
 | Phase 14: per-waiter activity, assigned tables | 2026-12-31 | BE `fb9906d`; FE `010fa01`; DOC `02d7587` | Phases 12 to 15 section, [0013](decisions/0013-waiter-table-assignments.md) |
-| DW-02: Activity log page without Staff management | 2026-12-31 | FE `9fb600a` | Build; unit tests 24/24; stubbed browser check of Custom, Complete and no `activity`. Not checked against the real API or at mobile width. [0005](decisions/0005-module-dependencies.md) |
-| DW-03: Owner Branches page with Add branch | 2026-12-31 | FE `b6ab559` | Build; stubbed browser check at 390 and 1366 px. Not checked against the real API. [0007](decisions/0007-multi-branch-access.md), [0004](decisions/0004-price-changes-and-payments.md) |
-| Working branch selector (was O-6) | 2026-12-31 | FE `2c0e191` | Build; stubbed browser check at 390 and 1366 px. Not checked against the real API. [0007](decisions/0007-multi-branch-access.md) |
+| DW-02: Activity log page without Staff management | 2026-12-31 | FE `9fb600a` | Build; unit tests 24/24; stubbed browser check of Custom, Complete and no `activity`. Not checked at mobile width. Also checked against the real backend on a throwaway database, 2026-12-31. [0005](decisions/0005-module-dependencies.md) |
+| DW-03: Owner Branches page with Add branch | 2026-12-31 | FE `b6ab559` | Build; stubbed browser check at 390 and 1366 px. Also checked against the real backend on a throwaway database, 2026-12-31. [0007](decisions/0007-multi-branch-access.md), [0004](decisions/0004-price-changes-and-payments.md) |
+| Working branch selector (was O-6) | 2026-12-31 | FE `2c0e191` | Build; stubbed browser check at 390 and 1366 px. Also checked against the real backend on a throwaway database, 2026-12-31. [0007](decisions/0007-multi-branch-access.md) |
 | Explicit Starter selection | Pushed | BE `8b1f64a`; FE `06ecfaa` | Phase 11, [0012](decisions/0012-requested-package-at-signup.md) |
 | PostgreSQL 18.7 upgrade test | 2026-12-31 | DOC `934fc2c` | Phases 12 to 15 section |
 | Tax and fiscal scope decisions and cleanup (was O-1) | 2026-12-31, pushed; not rolled out | BE `5cdbeb1`, FE `3235892`; DOC `e92e951`, `e7ec549` | Phase 10, [0008](decisions/0008-tax-and-fiscal-responsibility.md), [0014](decisions/0014-fiscal-module-withdrawn.md) |

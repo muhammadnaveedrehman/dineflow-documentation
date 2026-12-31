@@ -40,7 +40,7 @@ Baseline set by the owner on 2026-12-31. This is the only list of remaining work
 |---|---|---|---|---|
 | DW-01 | Documentation update | Pending approval | | |
 | DW-02 | Activity Log Custom dependency | COMPLETE, pushed; not rolled out | 2026-12-31 | FE `9fb600a` |
-| DW-03 | Owner-facing Add Branch screen | Pending separate task | | |
+| DW-03 | Owner-facing Add Branch screen (adding only) | COMPLETE, pushed; not rolled out | 2026-12-31 | FE `b6ab559` |
 | DW-04 | Public website Batch B, owner decisions | BLOCKED | | |
 | DW-05 | Public website Batch C, Terms and Privacy | Lawyer and owner review pending | | |
 | DW-06 | Production price list | Pending approval | | |
@@ -49,13 +49,8 @@ Baseline set by the owner on 2026-12-31. This is the only list of remaining work
 - Depends on: nothing. Approval: commit and push.
 - Evidence so far: status checked against the three repositories and this register added, 2026-12-31 (`f60f4c9`).
 
-**DW-03. Owner-facing Add Branch screen.**
-- Depends on: the owner confirming the screen's scope (adding only, or also editing and deactivating). Approval: a separate task; commit and push.
-- Evidence: `POST /restaurants/:id/branches` exists, Owner only, needs `multiBranch`; the frontend only lists branches (read in source, 2026-12-31).
-- Keep: [0007](decisions/0007-multi-branch-access.md); price is per branch, and a branch added within a paid period is charged from the next renewal ([0004](decisions/0004-price-changes-and-payments.md)).
-
 **DW-04. Public website Batch B.** Needs owner answers; nothing is to be invented.
-- Waiting for: real contact details and legal business name; social links; domain; website indexing; Premium badge and marketing copy; pricing presentation; how Multi-Branch is presented (related to DW-03); how the activation link is shared. Email automation stays on hold.
+- Waiting for: real contact details and legal business name; social links; domain; website indexing; Premium badge and marketing copy; pricing presentation; how Multi-Branch is presented (related to O-6); how the activation link is shared. Email automation stays on hold.
 - Approval: the answers, then implementation, commit and push. The earlier PRA label question is closed by [0008](decisions/0008-tax-and-fiscal-responsibility.md).
 
 **DW-05. Public website Batch C.** Final Terms and Conditions and Privacy Policy.
@@ -71,6 +66,7 @@ Recorded so they are not lost. They have no DW number unless the owner adds one.
 
 | Ref | Item | Status |
 |---|---|---|
+| O-6 | No control to switch the working branch: an owner cannot open a new branch's tables, menu or orders (found in source, 2026-12-31) | Not approved; needs an owner decision |
 | O-2 | Production rollout: Neon migrations, deployment | Not authorised |
 | O-3 | Email provider and delivery | On hold |
 | O-4 | AWS hosting | Not started |
@@ -84,6 +80,7 @@ Recorded so they are not lost. They have no DW number unless the owner adds one.
 | Public website Batch A | 2026-12-31 | FE `e5da949`; DOC `02ab7d5` | Phase 7 |
 | Phase 14: per-waiter activity, assigned tables | 2026-12-31 | BE `fb9906d`; FE `010fa01`; DOC `02d7587` | Phases 12 to 15 section, [0013](decisions/0013-waiter-table-assignments.md) |
 | DW-02: Activity log page without Staff management | 2026-12-31 | FE `9fb600a` | Build; unit tests 24/24; stubbed browser check of Custom, Complete and no `activity`. Not checked against the real API or at mobile width. [0005](decisions/0005-module-dependencies.md) |
+| DW-03: Owner Branches page with Add branch | 2026-12-31 | FE `b6ab559` | Build; stubbed browser check at 390 and 1366 px. Not checked against the real API. [0007](decisions/0007-multi-branch-access.md), [0004](decisions/0004-price-changes-and-payments.md) |
 | Explicit Starter selection | Pushed | BE `8b1f64a`; FE `06ecfaa` | Phase 11, [0012](decisions/0012-requested-package-at-signup.md) |
 | PostgreSQL 18.7 upgrade test | 2026-12-31 | DOC `934fc2c` | Phases 12 to 15 section |
 | Tax and fiscal scope decisions and cleanup (was O-1) | 2026-12-31, pushed; not rolled out | BE `5cdbeb1`, FE `3235892`; DOC `e92e951`, `e7ec549` | Phase 10, [0008](decisions/0008-tax-and-fiscal-responsibility.md), [0014](decisions/0014-fiscal-module-withdrawn.md) |
@@ -93,7 +90,7 @@ Recorded so they are not lost. They have no DW number unless the owner adds one.
 | Repository | Latest commit on `main` | Note |
 |---|---|---|
 | `dineflow-backend` | `5cdbeb1` | All phase 14, Starter and documentation changes pushed. Fiscal withdrawal and tax cleanup, including migration `20261231090000_drop_fiscal`, pushed (2026-12-31) |
-| `dineflow-frontend` | `9fb600a` | All phase 14, Starter, README and public site (Batch A) changes pushed. Public tax wording, fiscal withdrawal and tax cleanup pushed (2026-12-31). Uncommitted and separate: the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file |
+| `dineflow-frontend` | `b6ab559` | All phase 14, Starter, README and public site (Batch A) changes pushed. Public tax wording, fiscal withdrawal and tax cleanup pushed (2026-12-31). Uncommitted and separate: the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file |
 | `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions. The 2026-12-31 tax and fiscal documentation updates were committed and pushed to `main` in `e92e951` |
 
 - **Local database:** all 26 migrations applied (the last is `20261231090000_drop_fiscal`, `5cdbeb1`); `20261230180000_requested_starter` (`8b1f64a`) and `20261230200000_table_assignments` (`fb9906d`) are committed. None of these three is known to be on Neon; `20261231090000_drop_fiscal` has been applied to the local database only.
@@ -223,7 +220,7 @@ The remaining fiscal code and the fiscal tables were removed later the same day,
 
 Known limitations (found by reading the code on 2026-12-31, not run in a browser). Each needs a separate owner-approved task; approved dependencies ([0005](decisions/0005-module-dependencies.md)), prices and entitlements are unchanged.
 
-- **Multi-Branch:** the backend can create a branch, but the restaurant application has no Owner-facing "Add branch" screen, so owners cannot create branches themselves. The public feature card stays "Coming soon". The package builder still offers the module.
+- **Multi-Branch:** an owner can add a branch (FE `b6ab559`), but there is no control to switch the working branch, so the new branch's tables, menu and orders cannot be opened (O-6). The public feature card stays "Coming soon". The package builder still offers the module.
 - **Activity log in Premium Custom:** resolved 2026-12-31 (FE `9fb600a`): without Staff management the Owner has a separate Activity log page.
 
 Waiter activity (2026-12-30): read from order status history, for today in the restaurant's time zone. A waiter sees their own on their Tables screen; the owner also sees one line per waiter on the Dashboard; a manager sees no other person's activity. Evidence: `waiter-activity` 4/4, `roles` 19/19, `api-sweep` 11/11 on disposable databases; typecheck and build pass; both screens checked in a real browser on desktop and mobile. Only order actions are recorded: other table service leaves no trace and is not shown.

@@ -3,6 +3,7 @@
 Newest first. Dates and commits are recorded only where confirmed. `BE` = backend, `FE` = frontend, `DOC` = documentation.
 
 ## 2026-12-31
+- DW-03 pushed (FE `b6ab559`): Owner-only Branches page with Add branch. No backend, price or entitlement change. Switching the working branch is still not possible. Not rolled out.
 - DW-02 pushed (FE `9fb600a`): Owner-only Activity log page for packages with Activity log but without Staff management. Premium Complete unchanged; no backend change. Not rolled out.
 - Tax and fiscal cleanup committed and pushed: BE `5cdbeb1`, FE `3235892`. Earlier "local only" notes below describe the state before this. No manual deployment; no Neon or production access.
 - Final tax cleanup ([0008](decisions/0008-tax-and-fiscal-responsibility.md)): sales report and exports no longer show a tax column; the responsibility notice appears only beside the tax rate setting; migration `20261231090000_drop_fiscal` removes the six unused fiscal tables (applied locally only). Tax rate setting, bill tax and saved order figures unchanged. Local only (BE, FE), not committed or deployed.

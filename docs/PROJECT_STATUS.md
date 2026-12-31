@@ -34,11 +34,11 @@ Compiled from implementation reports, commit history and project discussions. No
 
 | Repository | Latest commit on `main` | Note |
 |---|---|---|
-| `dineflow-backend` | `fb9906d` | Uncommitted: requested Starter package (code, migration, test) and documentation edits |
-| `dineflow-frontend` | `010fa01` | Uncommitted: requested Starter package, admin review label, documentation edit and the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) |
+| `dineflow-backend` | `8b1f64a` | Uncommitted: documentation edits |
+| `dineflow-frontend` | `06ecfaa` | Uncommitted: documentation edit and the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) |
 | `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions |
 
-- **Local database:** all 25 migrations applied; `20261230180000_requested_starter` is not committed; `20261230200000_table_assignments` is committed (`fb9906d`). Neither is known to be on Neon.
+- **Local database:** all 25 migrations applied; `20261230180000_requested_starter` (`8b1f64a`) and `20261230200000_table_assignments` (`fb9906d`) are committed. Neither is known to be on Neon.
 - **Neon:** not inspected. Migrations from `20261224090000_employee_roles` onward are presumably not applied. It holds test data only, per the owner (2026-12-28).
 - **Production:** not rolled out. A temporary Vercel test deployment exists; on 2026-12-29 its backend still ran code from before 2026-12-25. Ignored Build Step is set on both projects, so pushes are not expected to deploy. State after the latest pushes is **UNCONFIRMED**.
 
@@ -127,7 +127,7 @@ Commits: backend `c21f8d4`; frontend `685bb17`. Migrations: `20261229150000_fisc
 | Complete/Custom assignment and enforcement | COMPLETE | BE `subscriptions`, `tenancy`; FE `admin` |
 | Pricing, price lists, payment validation, builder | COMPLETE | List published locally only |
 | Requested package mode, empty Custom | COMPLETE | BE `applications`; FE `register`, `admin` |
-| Explicit Starter selection ([0012](decisions/0012-requested-package-at-signup.md)) | COMPLETE | FE `landing`, `auth`, `admin`; BE `applications`. Local only, uncommitted |
+| Explicit Starter selection ([0012](decisions/0012-requested-package-at-signup.md)) | COMPLETE | FE `landing`, `auth`, `admin`; BE `applications`. Pushed: BE `8b1f64a`, FE `06ecfaa`; not rolled out |
 | Independent Dashboard | COMPLETE | |
 | Module-aware Dashboard widgets | COMPLETE | Delivered widgets checked with stubbed data on screen and real backend access rules; waiter additions are in phase 14 |
 | Production price list | PENDING | Before trials end |

@@ -1,6 +1,6 @@
 # DineFlow Project Status
 
-**Last updated:** 2026-12-30. Read before any task. Phases are defined in [PROJECT_MASTER_PLAN.md](PROJECT_MASTER_PLAN.md).
+**Last updated:** 2026-12-31. Read before any task. Phases are defined in [PROJECT_MASTER_PLAN.md](PROJECT_MASTER_PLAN.md).
 
 Compiled from implementation reports, commit history and project discussions. No tests or audit were run to write it.
 
@@ -164,7 +164,8 @@ Limitations:
 | Email provider | PENDING | Choose provider, implement transport |
 | Legal and disclaimer wording | PENDING | Text from the business owner |
 | AWS hosting | PENDING | Not started |
-| Upgrade test with older data on PostgreSQL 18.7, load test | PENDING / PROPOSED | Tests so far use PostgreSQL 17 |
+| Upgrade test with older data on PostgreSQL 18.7 | COMPLETE | Run locally on 2026-12-31, see below. Does not complete phase 12 |
+| Load test | PROPOSED | Other tests use PostgreSQL 17 |
 | PRA submission, receipt number and QR | BLOCKED | PRA specification, sandbox, token; consultant inputs |
 | Per-waiter activity | COMPLETE | Pushed. BE `ordering` (`staff-orders/activity`); FE `service`, `dashboard`. No migration |
 | Waiter assigned tables ([0013](decisions/0013-waiter-table-assignments.md)) | COMPLETE | Pushed. BE `table-assignments`; FE `tables` (Waiter assignments tab), `service` (Assigned to you). Migration `20261230200000_table_assignments`, applied locally only |
@@ -172,6 +173,12 @@ Limitations:
 | Online guest payments, yearly billing, payroll | NOT PLANNED | |
 | Staff attendance, including Dashboard widgets | NOT PLANNED | [0011](decisions/0011-staff-attendance-not-planned.md); only if the owner explicitly approves it later |
 | Reservations | UNCONFIRMED | Excluded from one phase only |
+
+PostgreSQL 18.7 upgrade test (2026-12-31): a temporary local server with the official Windows binaries, synthetic data only. Baseline: the 10 migrations up to `20261223140000_password_reset_terms`, matching the schema committed with it (`e6ba5bf`). 29 tables, 274 rows (seven restaurants: Starter paid, Premium paid with two branches, trial, expired, in grace, older yearly, no subscription record). The other 15 migrations applied with `prisma migrate deploy` without errors (25 in total).
+
+Results: no drift from `schema.prisma` (`d893998`) and a schema dump identical to a freshly migrated database; every baseline column of every row unchanged; no module assignment, price list or price snapshot created; historical orders default to unpaid, no discount, tax on the original subtotal; `STARTER` accepted on applications and refused on module assignments. The current backend on the upgraded data gave Premium Complete to paid, trial, grace, yearly and no-record Premium restaurants, Starter only to the Starter and expired ones, and served the historical orders; subscriptions, payments and orders were unchanged afterwards. A first verification run reported 7 failures because the test script expected 14 Premium features instead of 19 (5 Starter plus 14 modules); after correcting the script, the whole upgrade was rerun on a new database with no failures.
+
+Limits: the baseline is what Neon is presumed to hold, Neon itself was not inspected; small data volume, so nothing is known about migration duration or locks; Windows server, not Neon's Linux; the baseline has no price snapshot or cash register tables, so only payment amounts stand for historical prices and the paid-order backfill of `20261225090000` had no rows to act on; guest QR ordering for expired restaurants and older code against the new schema were not tested.
 
 ## Serverless test hosting limitations
 

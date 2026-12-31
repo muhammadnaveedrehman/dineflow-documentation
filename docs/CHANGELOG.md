@@ -3,6 +3,7 @@
 Newest first. Dates and commits are recorded only where confirmed. `BE` = backend, `FE` = frontend, `DOC` = documentation.
 
 ## 2026-12-31
+- Phase 12, upgrade test on PostgreSQL 18.7 passed locally: 10 baseline migrations with synthetic data, then the other 15; data unchanged, schema identical to a fresh database. No Neon or production access, no code change. Phase 12 remains pending.
 - Explicit Starter selection committed and pushed: BE `8b1f64a`, FE `06ecfaa`. No manual deployment or production migration.
 - Phase 14 committed and pushed: BE `fb9906d`, FE `010fa01`. No manual deployment or production migration.
 - Phase 14 (Dashboard data gaps) closed by the owner. Supported table numbers are 1 to 999; alphanumeric table names are not approved.

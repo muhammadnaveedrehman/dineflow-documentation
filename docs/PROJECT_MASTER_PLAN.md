@@ -188,7 +188,7 @@ Acceptance: the main flows work end to end without mock data.
 
 ### Phase 7. Public site and account activation
 Depends on: phase 6.
-Features: landing page and pricing section, signup, sign-in, terms acceptance, activation links, password recovery.
+Features: landing page and pricing section, signup, sign-in, terms acceptance, activation links, password recovery; public feature, pricing, contact, about and guide pages, and Terms and Privacy pages (draft text until approved).
 Acceptance: an application can be submitted, approved and activated; reset responses do not reveal whether an account exists; only implemented features are advertised.
 
 ### Phase 8. Operations expansion
@@ -213,6 +213,8 @@ Acceptance: each order saves its tax amount and history never changes; bills sho
 
 ### Phase 11. Premium modules and pricing
 Depends on: phase 9 entitlements.
+
+Also delivered: an Owner screen to add a branch, a working branch selector for owners and managers with more than one branch ([0007](decisions/0007-multi-branch-access.md)), and an Activity log page for packages without Staff management. Current state: [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 | Feature | Acceptance criteria |
 |---|---|

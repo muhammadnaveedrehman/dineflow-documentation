@@ -98,7 +98,7 @@ Recorded so they are not lost. They have no DW number unless the owner adds one.
 | Repository | Latest commit on `main` | Note |
 |---|---|---|
 | `dineflow-backend` | `5cdbeb1` | All phase 14, Starter and documentation changes pushed. Fiscal withdrawal and tax cleanup, including migration `20261231090000_drop_fiscal`, pushed (2026-12-31) |
-| `dineflow-frontend` | `dc4a1d0` | All phase 14, Starter, README and public site (Batch A) changes pushed. Public tax wording, fiscal withdrawal and tax cleanup pushed (2026-12-31). Uncommitted and separate: the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file |
+| `dineflow-frontend` | `cc5143e` | All phase 14, Starter, README and public site (Batch A) changes pushed. Public tax wording, fiscal withdrawal and tax cleanup pushed (2026-12-31), as are DW-02, DW-03, the branch selector and DW-07. Uncommitted and separate: the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file |
 | `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions. The 2026-12-31 tax and fiscal documentation updates were committed and pushed to `main` in `e92e951` |
 
 - **Local database:** all 26 migrations applied (the last is `20261231090000_drop_fiscal`, `5cdbeb1`); `20261230180000_requested_starter` (`8b1f64a`) and `20261230200000_table_assignments` (`fb9906d`) are committed. None of these three is known to be on Neon; `20261231090000_drop_fiscal` has been applied to the local database only.

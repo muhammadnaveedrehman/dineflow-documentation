@@ -3,6 +3,7 @@
 Newest first. Dates and commits are recorded only where confirmed. `BE` = backend, `FE` = frontend, `DOC` = documentation.
 
 ## 2026-12-31
+- Home page: the How it works section now follows Pricing (FE `cc5143e`). Not rolled out.
 - DW-07 pushed (FE `dc4a1d0`): `/features` and six feature pages, `/pricing`, `/about`, `/contact` (sample details), `/guides` with five guides, and draft `/terms` and `/privacy`. No backend change. Contact details and legal text must be completed before release. Not rolled out.
 - Activity log page, Add branch and the branch selector checked against the real backend on a throwaway database (Premium Custom owner): sign-in entry listed, duplicate code refused, branch added, branch switched and Tables opened. No code change.
 - Working branch selector pushed (FE `2c0e191`): owners and managers with more than one branch can switch branches from the header. No backend change. Not rolled out.

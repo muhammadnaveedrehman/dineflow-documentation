@@ -34,8 +34,8 @@ Compiled from implementation reports, commit history and project discussions. No
 
 | Repository | Latest commit on `main` | Note |
 |---|---|---|
-| `dineflow-backend` | `8b1f64a` | Uncommitted: documentation edits |
-| `dineflow-frontend` | `06ecfaa` | Uncommitted: documentation edit and the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) |
+| `dineflow-backend` | `d893998` | All phase 14, Starter and documentation changes pushed; nothing uncommitted (2026-12-31) |
+| `dineflow-frontend` | `25cc4d0` | All phase 14, Starter and README changes pushed. Uncommitted: only the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file (2026-12-31) |
 | `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions |
 
 - **Local database:** all 25 migrations applied; `20261230180000_requested_starter` (`8b1f64a`) and `20261230200000_table_assignments` (`fb9906d`) are committed. Neither is known to be on Neon.

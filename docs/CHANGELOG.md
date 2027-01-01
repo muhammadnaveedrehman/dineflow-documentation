@@ -2,7 +2,15 @@
 
 Newest first. Dates and commits are recorded only where confirmed. `BE` = backend, `FE` = frontend, `DOC` = documentation.
 
+## 2027-01-01
+- Email: Mailjet SMTP authentication succeeded, but sending on the account is suspended. Email/SMTP work is paused, local and not committed. Activation links are still shared manually. No automated email delivery or password recovery by email is promised.
+- Local frontend work (R1 to R7), not committed or deployed: guest QR branding; logo image link field; unsupported controls and the Design system sidebar entry hidden; Receipt settings tab hidden; Multi-Branch marketing wording; footer social links to the platforms' home pages; pricing page updates. Verification differs by item and not everything was checked in a browser; see [PROJECT_STATUS.md](PROJECT_STATUS.md).
+- Related backend change for R1, not committed or deployed: the public QR API returns the restaurant's branding.
+- Owner decisions: reservations are out of scope; the sample contact details stay for now; custom domain and indexing work are deferred.
+- Pricing comparison labels committed and pushed earlier, separate from the work above: FE `4a942d2` ("Compare plans" no longer mentions module prices). Not rolled out.
+
 ## 2026-12-31
+- Email built in the backend, local and not committed: Gmail SMTP with Nodemailer for password reset only; activation links stay manual and no new automatic email. Focused mail, account, sign-in, session and pricing tests passed on throwaway databases; smtp.gmail.com reached and a wrong password rejected. No real email sent; not tried on Vercel; no deployment.
 - Home page: the How it works section now follows Pricing (FE `cc5143e`). Not rolled out.
 - DW-07 pushed (FE `dc4a1d0`): `/features` and six feature pages, `/pricing`, `/about`, `/contact` (sample details), `/guides` with five guides, and draft `/terms` and `/privacy`. No backend change. Contact details and legal text must be completed before release. Not rolled out.
 - Activity log page, Add branch and the branch selector checked against the real backend on a throwaway database (Premium Custom owner): sign-in entry listed, duplicate code refused, branch added, branch switched and Tables opened. No code change.

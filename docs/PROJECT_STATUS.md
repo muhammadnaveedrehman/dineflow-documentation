@@ -1,8 +1,8 @@
 # DineFlow Project Status
 
-**Last updated:** 2026-12-31. Read before any task. Phases are defined in [PROJECT_MASTER_PLAN.md](PROJECT_MASTER_PLAN.md).
+**Last updated:** 2027-01-01. Read before any task. Phases are defined in [PROJECT_MASTER_PLAN.md](PROJECT_MASTER_PLAN.md).
 
-Compiled from implementation reports, commit history and project discussions. No tests or audit were run to write it.
+Compiled from implementation reports, commit history and project discussions. No tests or audit were run to write it. The 2027-01-01 update used Git in the three repositories and the results already reported for each change.
 
 | Label | Meaning |
 |---|---|
@@ -20,7 +20,7 @@ Compiled from implementation reports, commit history and project discussions. No
 | Phase | Status |
 |---|---|
 | 0 to 6. Setup, web app, backend, integration | COMPLETE |
-| 7. Public site and activation | PARTIALLY COMPLETE (email delivery and final legal text missing) |
+| 7. Public site and activation | PARTIALLY COMPLETE (email paused, final legal text missing; local website corrections not committed) |
 | 8. Operations expansion | COMPLETE |
 | 9. Inventory, expenses, loyalty, entitlements | COMPLETE |
 | 10. Tax on bills | IMPLEMENTED (fiscal, tax reports and fiscal tables removed; pushed, not rolled out) |
@@ -29,6 +29,35 @@ Compiled from implementation reports, commit history and project discussions. No
 | 13. Live PRA integration | NOT PLANNED ([0008](decisions/0008-tax-and-fiscal-responsibility.md), amended 2026-12-31) |
 | 14. Dashboard data gaps | COMPLETE, closed by the owner on 2026-12-31 (pushed: BE `fb9906d`, FE `010fa01`; not rolled out) |
 | 15. Hardening ideas | PROPOSED |
+
+## Approved scope decisions
+
+- Starter: core QR ordering only. Advanced restaurant-management modules are Premium.
+- 14-day full Premium trial.
+- No reservations and no online customer payment processing.
+- Tax: DineFlow only displays the Owner-configured tax amount on bills. The restaurant is solely responsible for tax registration, rates, correctness, compliance, filing and payment. DineFlow provides no tax advice or tax services, no tax reports or exports, no fiscal-record preparation and no PRA integration or submission. Fiscal/PRA functionality is out of scope.
+- No email automation and no promise of password recovery by email.
+- Sample contact details stay unchanged for now.
+- Terms and Privacy are drafts and need owner and lawyer review.
+- Custom domain purchase, domain setup and indexing work are deferred.
+
+## Local work, not committed (2027-01-01)
+
+Implemented on the owner's machine only: **not committed, not pushed, not deployed**. R1 to R7 are the labels of these tasks, not DW numbers.
+
+| Ref | Implemented locally | Verified by | Browser verified |
+|---|---|---|---|
+| R1 | Guest QR menu uses the restaurant's saved description, logo and colours, with DineFlow defaults and a generated logo as fallback. FE `customer`; BE `tables/public-qr.service.ts`, `test/settings.test.mjs` | FE and BE typecheck; backend settings, tables and ordering tests 63/63 on a throwaway database | No |
+| R2 | Settings: an `https` "Logo image link" field with preview replaces the logo upload. DineFlow does not upload or store the image | As R1 | No |
+| R3 | Unsupported controls hidden: kitchen Access tab, menu Popular button and column, Active sessions tab, Transfer table button, cancellation requests panel and summary card. `/kitchen/screen` still opens by address | Typecheck | No |
+| R4 | Settings Receipt tab hidden, including the receipt fields and toggles. Receipt code, backend fields and saved values are kept; tax is unchanged | Typecheck | No |
+| R5 | Multi-Branch card: "Add more branches and switch between them from one account. Pricing is per branch." (no "Coming soon"). Footer icons link to the Facebook, Instagram, LinkedIn and X home pages; DineFlow has no official profiles yet | Typecheck | No |
+| R6 | Pricing page: Starter, Premium Complete and Premium Custom cards; Starter and Premium comparison from the backend catalogue without module prices; Custom maximum PKR 5,599 and the Complete comparison; Billing section with a "Terms of Service (Draft)" link; the self-pointing "See pricing" link hidden | Typecheck | Yes, at 320, 390 and 1366 px: no horizontal overflow, links, no console errors. The last link label change: typecheck only |
+| R7 | Design system entry hidden from the sidebar (Owner and Manager); `/design-system` still opens by address | Typecheck | No |
+
+Reported during R3 as leftovers outside the approved list, not changed and not rechecked: the menu popular filter and "Not marked popular" text, and "open table sessions" in the Tables page description.
+
+The Billing section promises 30 days' notice of a new price. The software sends no such notice, and how it is given is not decided.
 
 ## Remaining-work register (authoritative)
 
@@ -41,30 +70,32 @@ Baseline set by the owner on 2026-12-31. This is the only list of remaining work
 | DW-01 | Documentation update | Pending approval | | |
 | DW-02 | Activity Log Custom dependency | COMPLETE, pushed; not rolled out | 2026-12-31 | FE `9fb600a` |
 | DW-03 | Owner-facing Add Branch screen (adding only) | COMPLETE, pushed; not rolled out | 2026-12-31 | FE `b6ab559` |
-| DW-04 | Public website Batch B, owner decisions | BLOCKED | | |
+| DW-04 | Public website Batch B, owner decisions | PARTIALLY COMPLETE (local, not committed); the rest waits for the owner | | |
 | DW-05 | Public website Batch C, Terms and Privacy | Lawyer and owner review pending | | |
 | DW-06 | Production price list | Pending approval | | |
-| DW-07 | Public pages | COMPLETE, pushed; not rolled out. `/contact` shows SAMPLE details and legal text is a draft | 2026-12-31 | FE `dc4a1d0` |
+| DW-07 | Public pages | COMPLETE, pushed; not rolled out. `/contact` shows SAMPLE details and legal text is a draft. Later corrections (R5, R6) are local, not committed | 2026-12-31 | FE `dc4a1d0` |
 
 **DW-01. Documentation update.** Keep the documentation matching Git and source evidence.
 - Depends on: nothing. Approval: commit and push.
 - Evidence so far: status checked against the three repositories and this register added, 2026-12-31 (`f60f4c9`).
 
 **DW-04. Public website Batch B.** Needs owner answers; nothing is to be invented.
-- Waiting for: real contact details and legal business name; social links; domain; website indexing; Premium badge and marketing copy; pricing presentation; how Multi-Branch is presented (adding and switching branches now exist in the code); how the activation link is shared. Email automation stays on hold.
+- Decided and done locally (R5, R6): temporary social links, Multi-Branch wording, pricing presentation. Decided: sample contact details stay for now; activation links are shared manually; domain and indexing are deferred.
+- Still open: real contact details and legal business name (later); official social profiles; domain and website indexing; the "Most Popular" badge and marketing copy. Email automation stays paused.
 - Approval: the answers, then implementation, commit and push. The earlier PRA label question is closed by [0008](decisions/0008-tax-and-fiscal-responsibility.md).
 
 **DW-05. Public website Batch C.** Final Terms and Conditions and Privacy Policy.
 - Depends on: owner input and lawyer review. Approval: the final text before publishing; no claim of legal compliance without it. Frontend and backend change together.
 - Evidence: drafts in `legal-drafts/` (outside the repositories), updated on 2026-12-31 to remove fiscal and tax report wording, with topics checked against the four reviewed websites. `/terms` and `/privacy` show this text **marked as a draft** (FE `dc4a1d0`); the version label is still `draft-1`. Open owner decisions: refunds and cancellation, liability limit, retention after closure, breach notice, legal identity, courts, hosting countries. When the final text is approved, set a new terms version in frontend and backend.
+- Read-only review (2027-01-01): missing are third-party services and external image links, and a privacy contact; the gaps in refunds, liability, retention, notices and courts remain. The saved competitor research does not record legal topics clause by clause, so a topic-by-topic comparison of the four sites is **Needs verification**. Nothing in the legal text was changed.
 
 **DW-06. Production price list.** Publish before the first trials end ([0004](decisions/0004-price-changes-and-payments.md)). Separate from public marketing prices.
 - Depends on: production running the current code (13 modules), so O-2. Approval: explicit, for any production data.
 
 **DW-07. Public pages** (from the four-site website review).
 - Scope (owner, 2026-12-31): the home page sections stay; then also a Contact page with sample data, and the other pending pages.
-- Done and pushed (FE `dc4a1d0`): `/features`, six `/features/...` pages, `/pricing` (module prices from the backend), `/about`, `/contact`, and footer and home page links. Evidence: build; unit tests 24/24 (before the later pages); browser checks at 390 and 1366 px.
-- **Before release:** replace the sample contact details in `FE landing/contact-details.ts` (email, phone, business name, address, hours) and set `isSample` to false. The page says they are samples.
+- Done and pushed (FE `dc4a1d0`): `/features`, six `/features/...` pages, `/pricing` (module prices from the backend; removed from this page in the local R6 work), `/about`, `/contact`, and footer and home page links. Evidence: build; unit tests 24/24 (before the later pages); browser checks at 390 and 1366 px.
+- **Before release:** replace the sample contact details in `FE landing/contact-details.ts` (email, phone, business name, address, hours) and set `isSample` to false. `/contact` shows four cards (email, phone, address, hours) and says they are samples; the owner keeps them for now.
 - Also pushed: `/guides` with five guides (dated 2026-12-31, author DineFlow), and draft `/terms` and `/privacy` (DW-05).
 - `/faq` and `/how-it-works` stay as home sections.
 
@@ -75,7 +106,7 @@ Recorded so they are not lost. They have no DW number unless the owner adds one.
 | Ref | Item | Status |
 |---|---|---|
 | O-2 | Production rollout: Neon migrations, deployment | Not authorised |
-| O-3 | Email provider and delivery | On hold |
+| O-3 | Email provider and delivery | Paused. Mailjet: SMTP authentication succeeded, but sending on the account is suspended (support ticket submitted). Password-reset email code is local, not committed; no real email has been received |
 | O-4 | AWS hosting | Not started |
 | O-5 | Load test and hardening ideas | Proposed, not approved |
 
@@ -90,6 +121,7 @@ Recorded so they are not lost. They have no DW number unless the owner adds one.
 | DW-03: Owner Branches page with Add branch | 2026-12-31 | FE `b6ab559` | Build; stubbed browser check at 390 and 1366 px. Also checked against the real backend on a throwaway database, 2026-12-31. [0007](decisions/0007-multi-branch-access.md), [0004](decisions/0004-price-changes-and-payments.md) |
 | Working branch selector (was O-6) | 2026-12-31 | FE `2c0e191` | Build; stubbed browser check at 390 and 1366 px. Also checked against the real backend on a throwaway database, 2026-12-31. [0007](decisions/0007-multi-branch-access.md) |
 | Explicit Starter selection | Pushed | BE `8b1f64a`; FE `06ecfaa` | Phase 11, [0012](decisions/0012-requested-package-at-signup.md) |
+| Public label corrections ("Compare plans") and How it works below Pricing | Pushed | FE `4a942d2`, `cc5143e` | Not rolled out |
 | PostgreSQL 18.7 upgrade test | 2026-12-31 | DOC `934fc2c` | Phases 12 to 15 section |
 | Tax and fiscal scope decisions and cleanup (was O-1) | 2026-12-31, pushed; not rolled out | BE `5cdbeb1`, FE `3235892`; DOC `e92e951`, `e7ec549` | Phase 10, [0008](decisions/0008-tax-and-fiscal-responsibility.md), [0014](decisions/0014-fiscal-module-withdrawn.md) |
 
@@ -97,9 +129,9 @@ Recorded so they are not lost. They have no DW number unless the owner adds one.
 
 | Repository | Latest commit on `main` | Note |
 |---|---|---|
-| `dineflow-backend` | `5cdbeb1` | All phase 14, Starter and documentation changes pushed. Fiscal withdrawal and tax cleanup, including migration `20261231090000_drop_fiscal`, pushed (2026-12-31) |
-| `dineflow-frontend` | `cc5143e` | All phase 14, Starter, README and public site (Batch A) changes pushed. Public tax wording, fiscal withdrawal and tax cleanup pushed (2026-12-31), as are DW-02, DW-03, the branch selector and DW-07. Uncommitted and separate: the [protected files](DEVELOPMENT_RULES.md#protected-files) (local preview changes) and the local `.claude/` agent file |
-| `dineflow-documentation` | see its Git history | Holds this status, the plan, rules, changelog and decisions. The 2026-12-31 tax and fiscal documentation updates were committed and pushed to `main` in `e92e951` |
+| `dineflow-backend` | `5cdbeb1` | Pushed. Uncommitted (16 entries on 2027-01-01): the paused email/SMTP work and the R1 branding change |
+| `dineflow-frontend` | `4a942d2` | Pushed. Uncommitted (2027-01-01): 25 modified files (R1 to R7 work and the [protected files](DEVELOPMENT_RULES.md#protected-files) `.env.example`, `src/features/customer/customer-layout.tsx`, `src/features/customer/utils/hours.ts`, `src/vite-env.d.ts`) and the untracked `.claude/` folder |
+| `dineflow-documentation` | `7ba099f` | Pushed. Uncommitted: this file and `CHANGELOG.md` |
 
 - **Local database:** all 26 migrations applied (the last is `20261231090000_drop_fiscal`, `5cdbeb1`); `20261230180000_requested_starter` (`8b1f64a`) and `20261230200000_table_assignments` (`fb9906d`) are committed. None of these three is known to be on Neon; `20261231090000_drop_fiscal` has been applied to the local database only.
 - **Neon:** not inspected. Migrations from `20261224090000_employee_roles` onward are presumably not applied. It holds test data only, per the owner (2026-12-28).
@@ -149,13 +181,13 @@ Limitations: activity-log and order search cover the latest 100 entries (recorde
 |---|---|---|
 | Landing page, signup, sign-in, legal acceptance | COMPLETE | FE `landing`, `register`, `auth` |
 | Activation links | COMPLETE | Link is shown to the admin |
-| Password reset | IMPLEMENTED | Reports "not available" without email |
-| Email delivery | PENDING | On hold. No provider or transport (BE `mail`), so no automated email |
-| Final Terms and Privacy text | PENDING | Placeholder, version `draft-1`. Needs owner input and lawyer review |
+| Password reset | IMPLEMENTED | Reports "not available" until SMTP is configured. No recovery by email is promised |
+| Email delivery | PARTIALLY COMPLETE | Paused: Mailjet sending is suspended. SMTP through Nodemailer, password reset only (BE `mail`, local, not committed; the code's default host is still `smtp.gmail.com`). Tested against a fake SMTP server (2026-12-31). Activation links stay manual; price notices are not sent. Not tried on Vercel |
+| Final Terms and Privacy text | PENDING | `/terms` and `/privacy` show draft text, version `draft-1`, not approved. Needs owner input and lawyer review |
 | Public website corrections, Batch A | COMPLETE | FE `landing`, `auth`, `index.html`, `public/robots.txt`. Commit `e5da949`, pushed; not rolled out |
-| Contact details and legal business identity | PENDING | Owner input. Empty contact and social placeholders are hidden, so the site shows no contact route |
-| Domain | PENDING | Owner decision |
-| Approval-link delivery method | PENDING | Owner decision. The link is shown to the Super Admin and is valid for 7 days |
+| Contact details and legal business identity | PENDING | `/contact` exists with sample details, kept for now by the owner. Legal business identity needs owner input |
+| Domain | PENDING | Deferred by the owner, with indexing work |
+| Approval-link delivery method | IMPLEMENTED | Shared manually by the Super Admin; the link is valid for 7 days |
 | Public tax wording | IMPLEMENTED | Owner decision [0008](decisions/0008-tax-and-fiscal-responsibility.md): DineFlow only displays the tax amount on bills. Landing page and package builder corrected locally (2026-12-31); sign-up needs no wording change now that the module is gone. Pushed (`3235892`), not deployed |
 | Fiscal module withdrawn from sale | IMPLEMENTED | Owner decision [0014](decisions/0014-fiscal-module-withdrawn.md), see phase 11. Pushed, not rolled out |
 | Production price list publication | PENDING | Owner approval, see phases 11 and 12 |
@@ -166,7 +198,7 @@ Batch A (2026-12-31, commit `e5da949`, nine frontend files): corrected navigatio
 
 Batch A evidence: typecheck and production build pass. Browser checks at 390, 768 and 1366 px: first run 46 passed and 1 failed (header wrapping at 768 px); after the header correction the targeted width checks passed (390, 768, 1023, 1024 and 1366 px), and the other 46 were not rerun. After removing the Activity Log card, checks at 390, 768 and 1366 px passed. The application success message was checked with the request answered by a stub, so no data was written. Not checked: dark mode and the security headers on a deployment.
 
-Not changed by Batch A: the "Most Popular" label on Premium Complete, the package builder's content, prices and legal placeholders.
+Not changed by Batch A: the "Most Popular" label on Premium Complete, the package builder's content, prices and legal placeholders. The Multi-Branch "Coming soon" wording was replaced later in local work (R5).
 
 ## Phase 8: operations expansion (COMPLETE)
 
@@ -222,13 +254,13 @@ Evidence: full backend 427/427 after module assignment (before pricing). Latest 
 
 Explicit Starter evidence (2026-12-30): `requested-package` 5/5, `trial-pricing` 6/6, `pricing` 26/26, `saas` 24/24, `pending-applications` 5/5 on disposable databases; migration on existing null/Complete/Custom rows left them unchanged; frontend typecheck and build pass; real browser flow from the four signup entries to admin review and a Starter approval.
 
-Fiscal withdrawal (2026-12-31, [0014](decisions/0014-fiscal-module-withdrawn.md)): 13 modules, 3,600 together, Custom maximum 5,599, Complete unchanged at 4,999. BE `subscriptions`; FE `admin`, `landing`. Local only: not committed or deployed, no migration and no database write. Before the change the local database held no fiscal assignment, application, profile, record or price snapshot; Neon was not inspected. Evidence: on disposable databases `pricing` 26/26, `trial-pricing` 6/6, `modules` 20/20, `fiscal` 13/13, `api-sweep` 11/11, `requested-package` 5/5; frontend unit 32/32 and typecheck; browser checks of the package builder, sign-up and Super Admin pricing 10/10. The full backend suite was not run.
+Fiscal withdrawal (2026-12-31, [0014](decisions/0014-fiscal-module-withdrawn.md)): 13 modules, 3,600 together, Custom maximum 5,599, Complete unchanged at 4,999. BE `subscriptions`; FE `admin`, `landing`. Committed and pushed on 2026-12-31 (BE `5cdbeb1`, FE `3235892`); not deployed, and Neon not changed. This step needed no migration or database write. Before the change the local database held no fiscal assignment, application, profile, record or price snapshot; Neon was not inspected. Evidence: on disposable databases `pricing` 26/26, `trial-pricing` 6/6, `modules` 20/20, `fiscal` 13/13, `api-sweep` 11/11, `requested-package` 5/5; frontend unit 32/32 and typecheck; browser checks of the package builder, sign-up and Super Admin pricing 10/10. The full backend suite was not run.
 
 The remaining fiscal code and the fiscal tables were removed later the same day, see phase 10; the changes and test figures in the paragraph above are from before that.
 
 Known limitations (found by reading the code on 2026-12-31, not run in a browser). Each needs a separate owner-approved task; approved dependencies ([0005](decisions/0005-module-dependencies.md)), prices and entitlements are unchanged.
 
-- **Multi-Branch:** an owner can add a branch (DW-03) and owners and managers with more than one branch can switch the working branch (FE `2c0e191`). The public feature card still says "Coming soon" until the owner decides (DW-04).
+- **Multi-Branch:** an owner can add a branch (DW-03) and owners and managers with more than one branch can switch the working branch (FE `2c0e191`). The public card wording is corrected locally (R5), not committed. The interface cannot rename, deactivate or reactivate a branch.
 - **Activity log in Premium Custom:** resolved 2026-12-31 (FE `9fb600a`): without Staff management the Owner has a separate Activity log page.
 
 Waiter activity (2026-12-30): read from order status history, for today in the restaurant's time zone. A waiter sees their own on their Tables screen; the owner also sees one line per waiter on the Dashboard; a manager sees no other person's activity. Evidence: `waiter-activity` 4/4, `roles` 19/19, `api-sweep` 11/11 on disposable databases; typecheck and build pass; both screens checked in a real browser on desktop and mobile. Only order actions are recorded: other table service leaves no trace and is not shown.
@@ -254,7 +286,7 @@ Limitations:
 |---|---|---|
 | Neon migrations and production deployment | PENDING | Owner approval |
 | Production price list | PENDING | Publish after deployment, before trials end; otherwise first Custom payments are blocked and cannot be backdated |
-| Email provider | PENDING | Choose provider, implement transport |
+| Email provider | PARTIALLY COMPLETE | Paused: Mailjet sending is suspended; code is local, not committed |
 | Legal and disclaimer wording | PENDING | Text from the business owner |
 | AWS hosting | PENDING | Not started |
 | Upgrade test with older data on PostgreSQL 18.7 | COMPLETE | Run locally on 2026-12-31, see below. Does not complete phase 12 |
@@ -265,7 +297,7 @@ Limitations:
 | Hardening ideas | PROPOSED | See master plan phase 15 |
 | Online guest payments, yearly billing, payroll | NOT PLANNED | |
 | Staff attendance, including Dashboard widgets | NOT PLANNED | [0011](decisions/0011-staff-attendance-not-planned.md); only if the owner explicitly approves it later |
-| Reservations | UNCONFIRMED | Excluded from one phase only |
+| Reservations | NOT PLANNED | Out of scope (owner) |
 
 PostgreSQL 18.7 upgrade test (2026-12-31): a temporary local server with the official Windows binaries, synthetic data only. Baseline: the 10 migrations up to `20261223140000_password_reset_terms`, matching the schema committed with it (`e6ba5bf`). 29 tables, 274 rows (seven restaurants: Starter paid, Premium paid with two branches, trial, expired, in grace, older yearly, no subscription record). The other 15 migrations applied with `prisma migrate deploy` without errors (25 in total).
 
